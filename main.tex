@@ -1,0 +1,774 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do\_\do\-}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+
+\raggedbottom
+
+% Theorem environments: main theorems numbered 1--4; internal results numbered by section
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+
+% Mathematical notation
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\FFone}{\mathbb{F}_{1}}
+\newcommand{\FFonetwo}{\mathbb{F}_{1^2}}
+\newcommand{\Nodd}{\mathbb{N}_{\mathrm{odd}}^{\times}}
+\newcommand{\Osh}{\mathcal{O}}
+\newcommand{\Ssite}{\mathcal{S}}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\Bcris}{B_{\mathrm{cris}}^{+}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Specbar}{\overline{\operatorname{Spec}\,\mathbb{Z}}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Ftilde}{\widetilde{\operatorname{Fr}}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}{\mathrm{id}}
+
+\hypersetup{
+  pdfauthor={Jouni Helminen},
+  pdftitle={Fermionic Spin-Bundle Obstructions on the Absolute Twistor Line and p-Perfected Tropical Descent of Frobenius Eigenspaces}
+}
+
+\title[Twistor Spin-Bundle Obstructions and $p$-Perfected Tropical Descent]{%
+Fermionic Spin-Bundle Obstructions on the Absolute Twistor Line and $p$-Perfected Tropical Descent of Frobenius Eigenspaces}
+
+\author{Jouni Helminen}
+\address{Independent Researcher}
+\email{jouni@helminen.co}
+
+\date{December 9, 2026}
+
+\subjclass[2020]{Primary 14G45, 11S82; Secondary 14T15, 11R42, 37P05, 14F30}
+\keywords{Absolute algebraic geometry, twistor projective line, $\mathbb{F}_{1^2}$, spin line bundles, Fargues--Fontaine curve, scaling site, tropicalization, Lean~4}
+
+\begin{document}
+
+\begin{abstract}
+We investigate two structural questions emerging from the 2026 papers of A.~Connes and C.~Consani on the absolute algebraic geometry of $\Specbar$ over $\FFonetwo$ and its relationship with the Fargues--Fontaine curve and the scaling site. First, on the archimedean twistor line $C_\infty(\C) \cong \PP^1(\C)$ equipped with the odd-Frobenius dynamical system $\Fr_n$ ($n \in \Nodd$), we establish an exact polar--equatorial Lefschetz splitting of the $p^k + 1$ simple fixed points of $\Fr_p^k$ into $1 + \chi_{-4}(p)^k$ polar fixed points and $p^k - \chi_{-4}(p)^k$ equatorial fixed points, proving that the polar Artin--Mazur zeta functions reproduce the exact odd-prime Euler factors of the Gaussian Dedekind zeta function $\zeta_{\Q(i)}(s) = \zeta(s)L(s,\chi_{-4})$ while the equatorial factor cancels the $\chi_{-4}$-twist to recover $Z(\PP^1_{\F_p}, T)$. Second, lifting $\Fr_n$ to homogeneous $2$-spinors and the line bundles $\Osh(k)$ ($k = 2j$) yields a strict graded semigroup action for bosonic (even) $k$ and a nontrivial $\Z_2$ cocycle $c(m,n)^k = (-1)^k$ on $m \equiv n \equiv 3 \pmod 4$ for fermionic (odd) $k$; we prove that no scalar rescaling factoring modulo any finite integer $M \ge 1$ over any commutative ring in which $2$ is not a zero-divisor (in particular over $\C^\times$) can untwist this cocycle, and show that the unique strict prime-generated resolution on $\Nodd$ is the non-congruence sign $\eta(n) = (-1)^{\lfloor s(n)/2\rfloor}$. Third, addressing the open question in Section~5 of Connes--Consani (\texttt{arXiv:2606.06604}), we give a purely tropical proof that $B^{\varphi = p^r} = 0$ for $r < 0$, prove a sharp obstruction showing that no non-constant integer-slope convex section of the unperfected scaling-site sheaf $\Osh_{\Ssite}$ can realize $B^{\varphi = p^r}$ for any $r \ge 1$, and resolve the obstruction via the $p$-perfected tropical sheaf $\Osh_{\Ssite,p}$ obtained by localizing $\Osh_{\Ssite}$ under $f \mapsto p f$ (matching the stalk slope group $H_p = \Z[1/p]$ of $(\Spec\Z)_{\FFone}$ at $p$), where Fontaine's period $t = \log([\varepsilon]) \in B^{\varphi = p}$ tropicalizes explicitly to $\tau(t)(u) = \sup_{j \in \Z}(j - p^j u)$ and descends to a distributional Green's function for a degree-$1$ divisor on $C_p = \R_+^\times/p^{\Z}$. All eighteen core algebraic, dynamical, cocycle, and tropical theorems are independently machine-checked without Mathlib in standalone Lean~4.36.0.
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+\section{Introduction and Statement of Main Results}\label{sec:intro}
+% ============================================================================
+
+In a trilogy of recent preprints \cite{CC4,CC5,CC6}, A.~Connes and C.~Consani construct an absolute algebraic geometry for the arithmetic compactification $\Specbar$ unifying the arithmetic site \cite{CC1}, the scaling site \cite{CC2}, and the Fargues--Fontaine curve \cite{FF}. In \cite{CC4}, they identify the arithmetic Picard monoid $\Pic(\Spec\Z)$ and the arithmetic Jacobian $\Jac(\Specbar)$ in terms of rank-one torsion-free abelian groups with archimedean seminorms, recovering the periodic orbits $C_p = \R_+^\times/p^{\Z}$ as fibers over closed points $p \in \Spec\Z$ (\cite[\S 6.3, Proposition~6.1]{CC4}). In \cite{CC5}, pulling back the absolute structure sheaf $\Osh_{\FFone} = \FFone[T]$ of the arithmetic site along the lift $\Theta\colon \Spec\Z \to \widehat{\N_0^\times}$ of the arithmetic Abel--Jacobi map produces the affine $\FFone$-curve $(\Spec\Z)_{\FFone}$ whose stalk at a finite prime $p$ is the $p$-perfected spherical algebra $\mathcal{F}_p = \FFone[T^{\Z[1/p]_+}]$ (\cite[Propositions~2.1--2.2]{CC5}). Evaluating $(\Spec\Z)_{\FFone}$ on perfectoid fields recovers the closed points of the Fargues--Fontaine curve (\cite[Theorems~3.9, 3.16, 3.17]{CC5}), while evaluating over $\C$ at the archimedean place yields the complex Tate curve decomposition $E_p \cong C_p \times \widetilde{X}_\infty$ with modular parameter $\tau_p = i\frac{\log p}{2\pi}$ (\cite[\S 4.3, Theorem~5]{CC5}, stated as Theorem~4 in the Introduction). In \cite{CC6}, the archimedean place $\infty \in \Specbar$ is incorporated over the signed base $\FFonetwo = \FFone[\{0,1,\epsilon:\epsilon^2=1\}]$ as the equivariant topos $C_\infty = [\PP^1_{\FFonetwo}/\langle\alpha\rangle]$ endowed with a formal Bombelli generator $J^2 = \epsilon$ (\cite[Definitions~1.1, 4.1]{CC6}), whose complex points $C_\infty(\C) \cong \PP^1(\C)$ automatically carry the twistor real structure $\sigma(z) = -1/\bar{z}$ (\cite[Theorem~5.1]{CC6}) and an action of the odd multiplicative monoid $\Nodd$ (\cite[Proposition~7.5]{CC6}).
+
+The present paper establishes four main theorems resolving structural questions directly raised by \cite{CC5} and \cite{CC6}: two governing the dynamics and spin-bundle cohomology of the odd-Frobenius action on $C_\infty(\C)$, one resolving the open question posed at the end of \cite[\S 5, p.~29]{CC5} on the tropicalization and $C_p$-descent of Fargues--Fontaine Frobenius eigenspaces $B^{\varphi = p^r}$, and one certifying the core algebraic and combinatorial structure in standalone Lean~4.36.0.
+
+\subsection*{Statement of main results}
+
+Let $\chi_{-4}$ denote the primitive Dirichlet character modulo~$4$, given on integers by $\chi_{-4}(n) = 1$ for $n \equiv 1 \pmod 4$, $\chi_{-4}(n) = -1$ for $n \equiv 3 \pmod 4$, and $\chi_{-4}(n) = 0$ for $2 \mid n$. By \cite[Proposition~7.5]{CC6}, the multiplicative monoid $\Nodd$ of odd positive integers acts on the complex twistor line $C_\infty(\C) \cong \PP^1(\C) = \C \cup \{\infty\}$ via
+\begin{equation}\label{eq:fr-def}
+\Fr_n(z) :=
+\begin{cases}
+z^n, & n \equiv 1 \pmod 4,\\
+-z^{-n}, & n \equiv 3 \pmod 4,
+\end{cases}
+\end{equation}
+commuting strictly with the antipodal twistor real structure $\sigma(z) = -1/\bar{z}$.
+
+\begin{maintheorem}[Polar--equatorial Lefschetz splitting and the Gaussian Dedekind zeta function]\label{thm:1}
+For every odd prime $p$ and every integer $k \ge 1$, the iterate $\Fr_p^k = \Fr_{p^k}$ on $\PP^1(\C)$ has exactly $p^k + 1$ fixed points, all simple of positive Lefschetz index $+1$, matching the de~Rham Lefschetz trace
+\[
+\Lambda(\Fr_p^k) = \Tr\bigl((\Fr_p^k)^* \mid H^0(\PP^1,\Q)\bigr) + \Tr\bigl((\Fr_p^k)^* \mid H^2(\PP^1,\Q)\bigr) = 1 + p^k.
+\]
+The fixed-point locus is contained in $\{0,\infty\} \sqcup S^1$ (where $S^1 = \{z \in \C : |z|=1\}$) and splits canonically as
+\begin{equation}\label{eq:polar-eq-split}
+N_k^{\mathrm{poles}}(p) := \#\Fix_{\{0,\infty\}}(\Fr_p^k) = 1 + \chi_{-4}(p)^k,
+\qquad
+N_k^{S^1}(p) := \#\Fix_{S^1}(\Fr_p^k) = p^k - \chi_{-4}(p)^k.
+\end{equation}
+Consequently, the local Artin--Mazur dynamical zeta functions of the polar and equatorial strata are
+\begin{equation}\label{eq:local-am-zeta}
+Z_{\mathrm{poles},p}(T) = \frac{1}{(1 - T)(1 - \chi_{-4}(p)T)},
+\qquad
+Z_{S^1,p}(T) = \frac{1 - \chi_{-4}(p)T}{1 - pT},
+\end{equation}
+whose product recovers the Weil zeta function $Z(\PP^1_{\F_p},T) = (1-T)^{-1}(1-pT)^{-1}$. Evaluating $Z_{\mathrm{poles},p}$ at $T = p^{-s}$ and multiplying over all odd primes $p \ge 3$ reproduces the exact $2$-depleted Gaussian Dedekind zeta function:
+\begin{equation}\label{eq:dedekind-euler}
+\prod_{p \ge 3} Z_{\mathrm{poles},p}(p^{-s}) = (1 - 2^{-s})\,\zeta_{\Q(i)}(s) = (1 - 2^{-s})\,\zeta(s)\,L(s,\chi_{-4})
+\qquad (\operatorname{Re}(s) > 1),
+\end{equation}
+where the omission of the unique ramified prime $p = 2$ reflects the $\FFonetwo$-arithmetic exclusion of even Frobenius powers.
+\end{maintheorem}
+
+Next we lift the dynamics \eqref{eq:fr-def} from $\PP^1(\C)$ to homogeneous $2$-spinor coordinates $(Z_0, Z_1) \in \C^2$ (with $z = Z_1/Z_0$, poles $0 = [1:0]$ and $\infty = [0:1]$) and to the holomorphic line bundles $\Osh(k)$ ($k = 2j \in \Z_{\ge 0}$) governing spin-$j$ twistor cohomology $H^0(\PP^1,\Osh(k)) \cong \Sym^k(\C^2)^\vee$. Define the quaternionic $2$-spinor involution $\tilde{\sigma}(Z_0, Z_1) := (-\bar{Z}_1, \bar{Z}_0)$ (satisfying $\tilde{\sigma}^2 = -\id_{\C^2}$) and the canonical real-quaternionic lift
+\begin{equation}\label{eq:fr-lift}
+\Ftilde_n(Z_0, Z_1) :=
+\begin{cases}
+(Z_0^n, Z_1^n), & n \equiv 1 \pmod 4,\\
+(Z_1^n, -Z_0^n), & n \equiv 3 \pmod 4,
+\end{cases}
+\qquad (n \in \Nodd).
+\end{equation}
+Define the symmetric $\Z_2$ $2$-cocycle $c\colon \Nodd \times \Nodd \to \{\pm 1\}$ by
+\[
+c(m,n) := (-1)^{\frac{m-1}{2}\frac{n-1}{2}} =
+\begin{cases}
+-1, & m \equiv n \equiv 3 \pmod 4,\\
++1, & \text{otherwise}.
+\end{cases}
+\]
+
+\begin{maintheorem}[Bosonic--fermionic $\Z_2$ spin-bundle obstruction and universal congruence impossibility]\label{thm:2}
+Let $\mathcal{A}_{n,k} := \Ftilde_n^*\colon H^0(\PP^1,\Osh(k)) \to H^0(\PP^1,\Osh(nk))$ denote the Adams pullback on degree-$k$ homogeneous sections, and let $\tilde{\sigma}^*$ denote the induced antilinear involution $(\tilde{\sigma}^* P)(Z) := \overline{P(\tilde{\sigma}(Z))}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Strict $\tilde{\sigma}$-equivariance and bosonic--fermionic cocycle dichotomy.} For every $k \ge 0$ and all $m,n \in \Nodd$, one has $(\tilde{\sigma}^*)^2 = (-1)^k \id$, strict commutation $\mathcal{A}_{n,k} \circ \tilde{\sigma}^* = \tilde{\sigma}^* \circ \mathcal{A}_{n,k}$, and the contravariant composition law
+\begin{equation}\label{eq:bundle-cocycle}
+\mathcal{A}_{n,mk} \circ \mathcal{A}_{m,k} = c(m,n)^k\,\mathcal{A}_{mn,k}.
+\end{equation}
+In particular, bosonic bundles ($k = 2j$ even) carry a strict graded $\Nodd$-semigroup action, whereas fermionic bundles ($k = 2j$ odd) acquire the irreducible spin-double-cover minus sign $c(m,n) = -1$ whenever $m \equiv n \equiv 3 \pmod 4$.
+\item \emph{Universal arbitrary-modulus congruence obstruction.} Rescaling $\Ftilde_n \mapsto \lambda_n \Ftilde_n$ by scalars $\lambda_n$ in any commutative ring $K$ in which $2$ is not a zero-divisor (in particular, any field of characteristic $\neq 2$, including $\C$) untwists the spinor composition law if and only if $\lambda$ solves the homogeneity-twisted coboundary equation
+\begin{equation}\label{eq:twisted-coboundary}
+\lambda_m \lambda_n^m c(m,n) = \lambda_{mn}
+\qquad \text{for all } m,n \in \Nodd.
+\end{equation}
+For \emph{every} positive integer $M \ge 1$, any function $\lambda\colon \Nodd \to K$ factoring through $\Z/M\Z$ that satisfies \eqref{eq:twisted-coboundary} necessarily obeys $\lambda_{4M-1} = 0$ (without assuming $\lambda_1 = 1$). In particular, no $K^\times$-valued congruence rescaling of any finite modulus $M$ (even over $\C^\times$) can untwist the fermionic cocycle.
+\item \emph{Unique prime-generated free-monoid resolution.} Define the prime-counting sign
+\begin{equation}\label{eq:eta-def}
+\eta(n) := (-1)^{\lfloor s(n)/2 \rfloor}, \qquad s(n) := \sum_{p \equiv 3 \pmod 4} v_p(n) \qquad (n \in \Nodd).
+\end{equation}
+Then $\eta\colon \Nodd \to \{\pm 1\}$ is real (preserving $\tilde{\sigma}^*$-commutation), satisfies \eqref{eq:twisted-coboundary} identically for all $m,n \in \Nodd$, equals $+1$ on every odd prime $p$, and yields the unique strict action $\Ftilde_n^\eta := \eta(n)\Ftilde_n$ of the free commutative monoid $\Nodd$ extending the pairwise commuting prime lifts $\{\Ftilde_p\}_{p \ge 3}$. All $\{\pm 1\}$-valued solutions to \eqref{eq:twisted-coboundary} form the torsor $\eta \cdot \Hom_{\mathrm{Mon}}(\Nodd, \{\pm 1\})$, and none is congruence-periodic ($\eta(5)=+1$ while $\eta(9)=-1$).
+\item \emph{Weyl pole-swap factorization and spin-$\frac{1}{2}$ trace coincidence.} Writing $\Ftilde_n = \tilde{\alpha}^{\frac{1-\chi_{-4}(n)}{2}} \circ \operatorname{Pow}_n$ with $\tilde{\alpha}(Z_0,Z_1) = (Z_1,-Z_0) \in \mathrm{SU}(2) \cap \mathrm{SL}_2(\Z)$, the degree-preserving Weyl endomorphism $W_{k,n} := (\tilde{\alpha}^*)^{\frac{1-\chi_{-4}(n)}{2}} \in \End(H^0(\PP^1,\Osh(k)))$ satisfies $W_k^2 = (-1)^k\id$, $\Tr(W_{2j+1}) = 0$, and $\Tr(W_{2j}) = (-1)^j$. On the spin-$\frac{1}{2}$ bundle $\Osh(1)$, its trace coincides identically with the polar fixed-point count of Theorem~\ref{thm:1}:
+\[
+\Tr\bigl(W_{1,p} \mid H^0(\PP^1,\Osh(1))\bigr) = 1 + \chi_{-4}(p) = \#\Fix_{\{0,\infty\}}(\Fr_p).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+Our third main theorem directly addresses the open question formulated in \cite[\S 5, p.~29]{CC5} (citations adapted to our numbering):
+\begin{quote}
+\emph{``A natural next step is to investigate the behavior of Frobenius eigenspaces, such as $B^{\varphi = p}$ in \cite{FF}, under descent to the periodic orbit $C_p = \R_+^\times/p^{\Z}$, and to clarify their relationship with the elliptic-curve geometry developed in \cite{CC2}.''}
+\end{quote}
+Let $F$ be an algebraically closed perfectoid field of characteristic $p$ with valuation $v_F$ (normalized by $v_F(\varepsilon - 1) = \frac{p}{p-1}$ for a compatible system $\varepsilon = (1, \zeta_p, \zeta_{p^2}, \dots) \in \Osh_F^\times$ of primitive $p$-power roots of unity), let $\Ainf = W(\Osh_F)$, and let $B = \bigcap_{I \subset (0,\infty)} B_I$ be the Fargues--Fontaine period ring of analytic functions on the open punctured disk \cite{FF}. Equip $B$ with the normalized Gauss valuations $v_s\bigl(\sum_{n} [a_n]p^n\bigr) := \inf_n (n + v_F(a_n)s)$ for $s \in (0,\infty)$, and define the Connes--Consani tropicalization $\tau(f)(s) := -v_s(f)$ (see Remark~\ref{rem:lurie-duality} for the exact perspective duality with Lurie's valuation coordinate \cite[Lecture~11, Proposition~5]{Lurie}). Recall that the scaling site $\Ssite = ([0,\infty)\rtimes\N^\times, \Osh_{\Ssite})$ of \cite{CC2} has structure sheaf $\Osh_{\Ssite}$ consisting of continuous, convex, piecewise affine functions with \emph{integral} slopes.
+
+\begin{maintheorem}[Sharp tropical obstruction on $\Osh_{\Ssite}$ and $p$-perfected resolution for $B^{\varphi = p^r}$]\label{thm:3}
+Let $p$ be a prime and $r \in \Z$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Frobenius scaling, $C_p$-descent, and purely tropical vanishing for $r < 0$.} For every nonzero $f \in B$, one has $\tau(\varphi(f))(s) = \tau(f)(ps)$ and $\tau(p^r f)(s) = \tau(f)(s) - r$. Consequently, every nonzero $f \in B^{\varphi = p^r}$ satisfies the automorphy law
+\begin{equation}\label{eq:trop-auto}
+\tau(f)(ps) = \tau(f)(s) - r \qquad (s > 0),
+\end{equation}
+and its logarithmic shift $\psi_r(f)(s) := \tau(f)(s) + r\log_p(s)$ is strictly $p^{\Z}$-invariant, descending to a continuous function on $C_p = \R_+^\times/p^{\Z}$. Moreover, for \emph{any} finite convex function $\tau\colon (0,\infty) \to \R$ satisfying \eqref{eq:trop-auto}, right-differentiation yields $p\tau'_+(ps) = \tau'_+(s)$, convexity forces $\tau'_+(s) \le 0$ for all $s > 0$, and hence $r \ge 0$ (with $\tau$ constant when $r = 0$). In particular, convexity alone implies $B^{\varphi = p^r} = 0$ for all $r < 0$.
+\item \emph{Sharp integer-slope obstruction on the unperfected scaling site.} No non-constant finite convex function $\tau\colon (0,\infty) \to \R$ whose right derivative $\tau'_+(s)$ takes values in $\Z$ for all $s > 0$ can satisfy \eqref{eq:trop-auto} for any $r \ge 1$. In particular, Connes--Consani's unperfected structure sheaf $\Osh_{\Ssite}$ contains \emph{no} section realizing the tropicalization of any nonzero element of $B^{\varphi = p^r}$ for any $r \ge 1$.
+\item \emph{$p$-perfected resolution via Fontaine's period $t = \log([\varepsilon])$.} Passing to the $p$-perfected scaling-site sheaf $\Osh_{\Ssite,p} := \varinjlim (\Osh_{\Ssite} \xrightarrow{\cdot p} \Osh_{\Ssite} \xrightarrow{\cdot p} \cdots)$---equivalently extending the slope group of $\Osh_{\Ssite}$ from $\Z$ to the $p$-perfected stalk group $H_p = \Z[1/p]$ of $(\Spec\Z)_{\FFone}$ at $p$ (\cite[Propositions~2.1--2.2]{CC5}), written $\Osh_{\Ssite} \otimes_{\Z} \Z[1/p]$ on the underlying additive monoid of piecewise-affine functions---removes the obstruction completely. In the rescaled radius $u := \frac{p}{p-1} s > 0$, Fontaine's period $t = \log([\varepsilon]) \in B^{\varphi = p}$ has exact tropicalization
+\begin{equation}\label{eq:tau-fontaine}
+\tau(t)(u) = \sup_{j \in \Z}\bigl(j - p^j u\bigr),
+\end{equation}
+whose slopes $-p^j$ lie in $-\Z[1/p]_{>0}$, whose breakpoints $u_j = \frac{1}{(p-1)p^j}$ form a single $p^{\Z}$-orbit projecting to $[u_0] \in C_p$, and whose compact truncation $\max_{|j|\le M}(j - p^j u)$ agrees identically with $\tau(t)(u)$ on every compact annulus $[u_{M-1}, u_{-M}]$.
+\item \emph{Distributional Green's function on $C_p$.} In the Haar coordinate $\theta = \log u \in \R/(\log p)\Z$ (with invariant $1$-form $d\theta = du/u$ matching \cite[Theorem~5]{CC5}), the $C_p$-descent $\psi_1(t)(\theta) = \tau(t)(e^\theta) + \theta/\log p$ is continuous on $C_p$ and satisfies the exact distributional Green's-function equation
+\begin{equation}\label{eq:greens-cp}
+\frac{d^2 \psi_1(t)}{d\theta^2} = \delta_{[u_0]} - \mu_{\mathrm{exp}},
+\end{equation}
+where $\delta_{[u_0]}$ is the unit Dirac mass at the cusp $[u_0]$ and $\mu_{\mathrm{exp}} := e^\theta\,d\theta$ on $[\theta_0, \theta_0 + \log p]$ ($\theta_0 = -\log(p-1)$) is a positive probability measure on $C_p$ ($\mu_{\mathrm{exp}}(C_p) = 1$), so that the unit cusp jump $+1$ cancels the smooth integral $-1$. More generally, products $\prod_{a=1}^r \log([x_a]) \in B^{\varphi = p^r}$ ($x_a \in (1+\mathfrak{m}_F)\setminus\{1\}$) descend to distributional Green's functions of effective degree-$r$ divisors on $C_p$.
+\end{enumerate}
+\end{maintheorem}
+
+Finally, to ensure complete formal reliability of all algebraic, combinatorial, cocycle, and tropical identities underlying Theorems~\ref{thm:1}--\ref{thm:3}, we certify them in a self-contained Lean~4 formalization with zero external library dependencies.
+
+\begin{maintheorem}[Standalone Lean~4.36.0 machine verification]\label{thm:4}
+All eighteen core algebraic, rigidity, $2$-spinor, bosonic--fermionic cocycle, Weyl-trace, polar--equatorial splitting, tropical scaling-descent, integer-slope obstruction, and Fontaine-branch theorems underlying Propositions~\ref{prop:f12-alg}--\ref{prop:spinor-base} and Theorems~\ref{thm:1}--\ref{thm:3} are formally proved in the standalone zero-Mathlib Lean~4.36.0 module {\small\texttt{ConnesConsaniTwistorTropical.lean}}, compiling cleanly under \texttt{-DwarningAsError=true} with zero \texttt{sorry}, zero custom axioms, and zero \texttt{Lean.ofReduceBool}, depending exclusively on Lean's standard logical axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}, and passing full independent kernel replay via \texttt{leanchecker -{}-fresh}. Table~\ref{tab:lean-ledger} gives the complete one-to-one correspondence between the results in this paper and the eighteen formalized theorems.
+\end{maintheorem}
+
+\subsection*{Organization of the paper}
+Section~\ref{sec:twistor-base} reviews the $\FFonetwo$ twistor algebra and proves Propositions~\ref{prop:f12-alg} and \ref{prop:spinor-base} on global rigidity, $2$-spinor lifting, and the even-exponent obstruction. Section~\ref{sec:lefschetz} proves Theorem~\ref{thm:1}, including the Artin--Mazur factorization and the role of the ramified prime $p = 2$. Section~\ref{sec:spin-bundles} proves Theorem~\ref{thm:2} in full generality for arbitrary congruence modulus $M \ge 1$ and analyzes both multiplicative and non-multiplicative rescalings. Section~\ref{sec:tropical} proves Theorem~\ref{thm:3}, deriving the exact Gauss valuation of $t = \log([\varepsilon])$ from first principles and clarifying the perspective duality with Lurie's valuation coordinate. Section~\ref{sec:lean} records Theorem~\ref{thm:4}, the complete Lean~4 correspondence table, and the deterministic numerical verification ledger.
+
+% ============================================================================
+\section{The \texorpdfstring{$\FFonetwo$}{F\_\{1\textasciicircum 2\}} Absolute Twistor Line and \texorpdfstring{$2$}{2}-Spinor Lifting}\label{sec:twistor-base}
+% ============================================================================
+
+We briefly recall the absolute twistor construction of Connes and Consani \cite[\S\S 2--7]{CC6} and establish the foundational algebraic and $2$-spinor lemmas that feed directly into Theorems~\ref{thm:1} and \ref{thm:2}.
+
+Let $\FFonetwo := \FFone[\{0,1,\epsilon : \epsilon^2 = 1\}]$ denote the signed extension of $\FFone$ (\cite[eq.~(4), p.~3]{CC6}). Every commutative ring $R$ is canonically an $\FFonetwo$-algebra via $\epsilon \mapsto -1_R$. Over the absolute projective line $\PP^1_{\FFonetwo}$ (\cite{CC3}; \cite[\S 3]{CC6}), whose underlying topological space has two closed points $\{+,-\}$, a generic point $\eta$, affine opens $\Omega_+ = \{+,\eta\}$ and $\Omega_- = \{-,\eta\}$, and generic intersection $\Omega = \{\eta\}$, the enriched structure sheaf $\Osh$ adjoins a formal Bombelli imaginary generator $J$ with $J^2 = \epsilon$ (\cite[eqs.~(8)--(9), p.~8]{CC6}):
+\begin{align*}
+\Osh(\Omega_+) &= \FFonetwo[T^{\Z_{\ge 0}}, J_+]/(J_+^2 = \epsilon), &
+\Osh(\Omega_-) &= \FFonetwo[T^{\Z_{\le 0}}, J_-]/(J_-^2 = \epsilon),\\
+\Osh(\Omega) &= \FFonetwo[T^{\Z}, J]/(J^2 = \epsilon),
+\end{align*}
+with restriction maps $\rho_\pm\colon \Osh(\Omega_\pm) \to \Osh(\Omega)$ fixing $T$ and sending $J_+ \mapsto J$, $J_- \mapsto \epsilon J$. Writing $S = T^{-1}$ on $\Omega_-$, Connes and Consani's geometric involution $\alpha\colon X \to X$ on $X = (\PP^1_{\FFonetwo}, \Osh)$ exchanges $+$ and $-$, fixes $\eta$, and acts on $\Osh(\Omega)$ by (\cite[Definition~4.1, p.~10]{CC6})
+\begin{equation}\label{eq:alpha-star}
+\alpha^*(T) = \epsilon T^{-1},
+\qquad
+\alpha^*(J) = J^{-1} = \epsilon J,
+\end{equation}
+compatible with $\alpha_+^*(S) = \epsilon T$, $\alpha_+^*(J_-) = J_+$, $\alpha_-^*(T) = \epsilon S$, and $\alpha_-^*(J_+) = J_-$. By \cite[Proposition~2.2, p.~7]{CC6}, rational points over an $\FFonetwo$-algebra multiply by the Lydakis--Day convolution product $\phi_1 * \phi_2 = (\phi_1 \otimes \phi_2) \circ \Delta$ rather than pointwise multiplication, because $\Delta(\epsilon) = \epsilon \otimes 1$ preserves the base sign $\epsilon$ whereas $(-1)(-1) = +1 \neq -1$. On $\C$-valued points, \cite[Proposition~3.2]{CC6} gives $X(\C) \cong \PP^1(\C)_1 \sqcup \PP^1(\C)_2$, and passing to the equivariant quotient $C_\infty := [X/\langle\alpha\rangle]$ identifies $C_\infty(\C) \cong \PP^1(\C)$ with complex conjugation inducing $\sigma(z) = -1/\bar{z}$ (\cite[Theorem~5.1, p.~12]{CC6}).
+
+Every nonzero element of $\Osh(\Omega)$ admits a unique normal form $s \cdot T^m J^b$ with $s \in \{1,\epsilon\}$, $m \in \Z$, and $b \in \{0,1\}$, with multiplication $(s_1 T^{m_1} J^{b_1})(s_2 T^{m_2} J^{b_2}) = s_1 s_2 \epsilon^{b_1 b_2} T^{m_1+m_2} J^{b_1 \oplus b_2}$ where $b_1 \oplus b_2 \in \{0,1\}$ is addition modulo~$2$.
+
+\begin{proposition}[$\FFonetwo$ sign arithmetic, involution, and single-exponent global rigidity]\label{prop:f12-alg}
+The following identities hold in $\FFonetwo$ and $\Osh(\Omega)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Odd vs.\ even Frobenius on $\FFonetwo$.} For every $k \in \Z_{\ge 0}$, $\epsilon^{2k+1} = \epsilon$ while $\epsilon^{2k} = 1 \neq \epsilon$. Hence an absolute power map $x \mapsto x^n$ is an $\FFonetwo$-algebra endomorphism if and only if $n$ is odd.
+\item \emph{Involution and homomorphism law.} On $\Osh(\Omega)$, the map $\alpha^*$ in \eqref{eq:alpha-star} sends $s T^m J^b \mapsto s \epsilon^{(m \bmod 2) + b} T^{-m} J^b$ and satisfies $(\alpha^*)^2 = \id$ and $\alpha^*(xy) = \alpha^*(x)\alpha^*(y)$ for all $x,y \in \Osh(\Omega)$, commuting with the chart restrictions $\rho_\pm$.
+\item \emph{Global rigidity from a single Frobenius.} An element $x \in \Osh(\Omega)$ satisfies $x^3 = x$ if and only if $x \in \FFonetwo = \{0,1,\epsilon\}$; conversely, every $x \in \FFonetwo$ satisfies $x^{2k+1} = x$ for all $k \ge 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) is immediate from $\epsilon^2 = 1$ by induction on $k$. For (b), $\alpha^*(s T^m J^b) = s (\epsilon T^{-1})^m (\epsilon J)^b = s \epsilon^{m+b} T^{-m} J^b$ since $\epsilon^2 = 1$; applying $\alpha^*$ twice changes the exponent of $T$ to $m$ and multiplies the sign by $\epsilon^{(-m \bmod 2) + (m \bmod 2) + 2b} = 1$, giving $(\alpha^*)^2 = \id$. For multiplicativity, given $x = s_1 T^{m_1} J^{b_1}$ and $y = s_2 T^{m_2} J^{b_2}$, writing $b_1 \oplus b_2 = b_1 + b_2 - 2b_1 b_2 \equiv b_1 + b_2 \pmod 2$ gives $b_1 b_2 + (m_1 + m_2) + (b_1 \oplus b_2) \equiv (m_1 + b_1) + (m_2 + b_2) + b_1 b_2 \pmod 2$, whence
+\begin{align*}
+\alpha^*(xy)
+&= s_1 s_2 \epsilon^{b_1 b_2 + (m_1+m_2) + (b_1\oplus b_2)} T^{-(m_1+m_2)} J^{b_1\oplus b_2}\\
+&= \bigl(s_1 \epsilon^{m_1+b_1} T^{-m_1} J^{b_1}\bigr)\bigl(s_2 \epsilon^{m_2+b_2} T^{-m_2} J^{b_2}\bigr)
+= \alpha^*(x)\alpha^*(y).
+\end{align*}
+For~(c), $0^3 = 0$, while for $x = s T^m J^b$ we compute $x^3 = s^3 T^{3m} J^{3b} = s \epsilon^b T^{3m} J^b$ (using $s^3 = s$ and $J^3 = \epsilon J$). Equality $x^3 = x$ in normal form requires both $3m = m$ (hence $m = 0$) and $s\epsilon^b = s$ (hence $b = 0$), which characterizes $x \in \{1,\epsilon\}$. The converse follows from~(a).
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:f12-alg}(c) sharpens \cite[Proposition~7.3, p.~15]{CC6}: in the global absolute curve $\overline{\mathcal{C}} = (\Specbar)_{\FFonetwo}$ internal to $\widehat{\Nodd}$, the single odd Frobenius $\Fr_3(x) = x^3$ already cuts the global sections down to $\FFonetwo$, killing both nontrivial powers $T^m$ and the Bombelli generator $J$.
+\end{remark}
+
+We now pass to homogeneous $2$-spinor coordinates over $\C^2$ (and over the exact Gaussian integer lattice $\Z[i]^2$ used in our Lean formalization). Two nonzero vectors $p = (Z_0, Z_1)$ and $q = (W_0, W_1)$ define the same point of $\PP^1(\C)$ if and only if $Z_0 W_1 = Z_1 W_0$, written $[p] = [q]$. Recall $\tilde{\sigma}(Z_0,Z_1) = (-\bar{Z}_1, \bar{Z}_0)$ and the odd-Frobenius lift $\Ftilde_n$ from \eqref{eq:fr-lift}.
+
+\begin{proposition}[Homogeneous $2$-spinor dynamics and even-exponent obstruction]\label{prop:spinor-base}
+For every $p = (Z_0, Z_1) \in \C^2$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Quaternionic involution.} $\tilde{\sigma}(\tilde{\sigma}(p)) = -p$ identically on $\C^2$, so $[\tilde{\sigma}^2(p)] = [p]$ in $\PP^1(\C)$.
+\item \emph{Strict $2$-spinor $\tilde{\sigma}$-commutation.} For every $n \in \Nodd$, $\Ftilde_n(\tilde{\sigma}(p)) = \tilde{\sigma}(\Ftilde_n(p))$ identically on $\C^2$ (recovering \cite[Proposition~7.5]{CC6} on $\PP^1(\C)$).
+\item \emph{Even-exponent failure of $\sigma$-commutation.} For every positive even integer $n = 2k$ ($k \ge 1$), the naive power lift $P_{2k}(Z_0, Z_1) := (Z_0^{2k}, Z_1^{2k})$ fails projective $\sigma$-commutation at $p = [1:1]$: indeed $[P_{2k}(\tilde{\sigma}(1,1))] = [1:1]$ whereas $[\tilde{\sigma}(P_{2k}(1,1))] = [-1:1]$, which are antipodal points of $\PP^1(\C)$ at Fubini--Study chordal distance~$1$.
+\item \emph{Exact $2$-spinor cocycle and projective semigroup law.} For all $m,n \in \Nodd$,
+\begin{equation}\label{eq:spinor-cocycle}
+\Ftilde_m(\Ftilde_n(p)) = c(m,n)\,\Ftilde_{mn}(p) \qquad \text{in } \C^2,
+\end{equation}
+and hence $\Fr_m(\Fr_n(z)) = \Fr_{mn}(z)$ identically on $\PP^1(\C)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(a) is direct: $\tilde{\sigma}(-\bar{Z}_1, \bar{Z}_0) = (-\overline{\bar{Z}_0}, \overline{-\bar{Z}_1}) = (-Z_0, -Z_1) = -p$. For~(b), since $n$ is odd we have $(-\bar{Z}_1)^n = -\bar{Z}_1^n$; thus for $n \equiv 1 \pmod 4$,
+\[
+\Ftilde_n(\tilde{\sigma}(Z_0,Z_1)) = \bigl((-\bar{Z}_1)^n, \bar{Z}_0^n\bigr) = \bigl(-\bar{Z}_1^n, \bar{Z}_0^n\bigr) = \tilde{\sigma}(Z_0^n, Z_1^n) = \tilde{\sigma}(\Ftilde_n(Z_0,Z_1)),
+\]
+and for $n \equiv 3 \pmod 4$,
+\[
+\Ftilde_n(\tilde{\sigma}(Z_0,Z_1)) = \bigl(\bar{Z}_0^n, -(-\bar{Z}_1)^n\bigr) = \bigl(\bar{Z}_0^n, \bar{Z}_1^n\bigr) = \tilde{\sigma}(Z_1^n, -Z_0^n) = \tilde{\sigma}(\Ftilde_n(Z_0,Z_1)).
+\]
+For~(c), at $p = (1,1)$ we have $\tilde{\sigma}(1,1) = (-1,1)$, so $P_{2k}(-1,1) = ((-1)^{2k}, 1) = (1,1)$, while $\tilde{\sigma}(P_{2k}(1,1)) = \tilde{\sigma}(1,1) = (-1,1)$; their cross-product is $1\cdot 1 - 1\cdot(-1) = 2 \neq 0$, and the Fubini--Study chordal distance is $|2|/(\sqrt{2}\cdot\sqrt{2}) = 1$.
+
+For~(d), check the four residue-class pairs $(m \bmod 4, n \bmod 4) \in \{1,3\}^2$ using oddness of $m$:
+\begin{align*}
+(1,1)\colon &\quad \Ftilde_m(Z_0^n, Z_1^n) = (Z_0^{mn}, Z_1^{mn}) = \Ftilde_{mn}(p),\\
+(1,3)\colon &\quad \Ftilde_m(Z_1^n, -Z_0^n) = \bigl(Z_1^{mn}, (-Z_0^n)^m\bigr) = (Z_1^{mn}, -Z_0^{mn}) = \Ftilde_{mn}(p),\\
+(3,1)\colon &\quad \Ftilde_m(Z_0^n, Z_1^n) = (Z_1^{mn}, -Z_0^{mn}) = \Ftilde_{mn}(p),\\
+(3,3)\colon &\quad \Ftilde_m(Z_1^n, -Z_0^n) = \bigl((-Z_0^n)^m, -Z_1^{mn}\bigr) = (-Z_0^{mn}, -Z_1^{mn}) = -\Ftilde_{mn}(p),
+\end{align*}
+since $mn \equiv 1 \pmod 4$ in the last case. Passing to $\PP^1(\C)$ absorbs the scalar sign $c(m,n) \in \{\pm 1\}$.
+\end{proof}
+
+% ============================================================================
+\section{Polar--Equatorial Lefschetz Splitting and the Gaussian Dedekind Zeta Function}\label{sec:lefschetz}
+% ============================================================================
+
+We now prove Theorem~\ref{thm:1}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+Fix an odd prime $p$ and an integer $k \ge 1$. By Proposition~\ref{prop:spinor-base}(d), $\Fr_p^k = \Fr_{p^k}$ on $\PP^1(\C)$, and since $\chi_{-4}$ is completely multiplicative, $p^k \equiv 1 \pmod 4$ if $\chi_{-4}(p)^k = 1$ and $p^k \equiv 3 \pmod 4$ if $\chi_{-4}(p)^k = -1$.
+
+\emph{Step 1: Exhaustive classification of fixed points.}
+Consider first the poles $0 = [1:0]$ and $\infty = [0:1]$. By \eqref{eq:fr-lift},
+\begin{align*}
+p^k \equiv 1 \pmod 4 &\implies \Ftilde_{p^k}(1,0) = (1,0), \quad \Ftilde_{p^k}(0,1) = (0,1),\\
+p^k \equiv 3 \pmod 4 &\implies \Ftilde_{p^k}(1,0) = (0,-1), \quad \Ftilde_{p^k}(0,1) = (1,0).
+\end{align*}
+Thus $\Fr_p^k$ fixes both poles when $\chi_{-4}(p)^k = 1$ and exchanges them when $\chi_{-4}(p)^k = -1$, giving $N_k^{\mathrm{poles}}(p) = 1 + \chi_{-4}(p)^k$ in both cases.
+
+Now let $z \in \C^\times$ satisfy $\Fr_{p^k}(z) = z$. Taking moduli gives $|z| = |\Fr_{p^k}(z)| = |z|^{\chi_{-4}(p)^k p^k}$, hence $|z|^{\chi_{-4}(p)^k p^k - 1} = 1$. Since $p^k \ge 3$, the exponent $\chi_{-4}(p)^k p^k - 1$ is nonzero, forcing $|z| = 1$. Thus every finite nonzero fixed point lies on the equator $S^1$:
+\begin{itemize}
+\item If $p^k \equiv 1 \pmod 4$, the equation $z^{p^k} = z$ on $\C^\times$ reduces to $z^{p^k - 1} = 1$, which has exactly $p^k - 1 = p^k - \chi_{-4}(p)^k$ distinct solutions $z = e^{2\pi i m/(p^k - 1)}$ ($0 \le m < p^k - 1$).
+\item If $p^k \equiv 3 \pmod 4$, the equation $-z^{-p^k} = z$ reduces to $z^{p^k + 1} = -1$, which has exactly $p^k + 1 = p^k - \chi_{-4}(p)^k$ distinct solutions $z = e^{\pi i(2m+1)/(p^k + 1)}$ ($0 \le m < p^k + 1$).
+\end{itemize}
+In both cases $N_k^{S^1}(p) = p^k - \chi_{-4}(p)^k$, and the total fixed-point count is
+\[
+\#\Fix_{\PP^1(\C)}(\Fr_p^k) = N_k^{\mathrm{poles}}(p) + N_k^{S^1}(p) = \bigl(1 + \chi_{-4}(p)^k\bigr) + \bigl(p^k - \chi_{-4}(p)^k\bigr) = p^k + 1.
+\]
+
+\emph{Step 2: Simplicity, Lefschetz index, and de~Rham trace.}
+For any holomorphic map $f\colon U \to \C$ on a local chart $U \subset \PP^1(\C)$ with fixed point $z_0$, the real Jacobian determinant of $z \mapsto z - f(z)$ at $z_0$ equals $|1 - f'(z_0)|^2$.
+\begin{itemize}
+\item When $p^k \equiv 1 \pmod 4$ and $z_0 = 0$ (or $w_0 = 1/z = 0$ at $\infty$), $f(z) = z^{p^k}$ has $f'(0) = 0$ (since $p^k \ge 3$), giving $|1 - 0|^2 = 1 > 0$.
+\item At any equatorial fixed point $z_0 \in S^1$: if $p^k \equiv 1 \pmod 4$, $f'(z_0) = p^k z_0^{p^k-1} = p^k$, so $|1 - f'(z_0)|^2 = (1 - p^k)^2 > 0$; if $p^k \equiv 3 \pmod 4$, $f'(z_0) = p^k z_0^{-p^k - 1} = -p^k$ (since $z_0^{p^k+1} = -1$), so $|1 - f'(z_0)|^2 = (1 + p^k)^2 > 0$.
+\end{itemize}
+Hence every fixed point of $\Fr_p^k$ is non-degenerate of Lefschetz index $+1$. On the cohomological side, $z \mapsto z^{p^k}$ is a holomorphic branched cover of degree $+p^k$, while $z \mapsto -1/z$ lies in $\mathrm{PGL}_2(\C)$ and is an orientation-preserving holomorphic automorphism of degree $+1$; therefore $\deg(\Fr_p^k) = +p^k$ in both residue classes modulo~$4$. Equivalently, pulling back the normalized Fubini--Study $(1,1)$-form $\omega_{\mathrm{FS}} = \frac{i}{2\pi}\frac{dz \wedge d\bar{z}}{(1+|z|^2)^2}$ gives $\int_{\PP^1} (\Fr_p^k)^*\omega_{\mathrm{FS}} = +p^k$. Since $H^1(\PP^1(\C),\Q) = 0$ and $(\Fr_p^k)^*$ acts as $1$ on $H^0$ and as $\deg(\Fr_p^k) = p^k$ on $H^2$, the Lefschetz fixed-point theorem yields $\Lambda(\Fr_p^k) = 1 + p^k = \#\Fix_{\PP^1(\C)}(\Fr_p^k)$.
+
+\emph{Step 3: Artin--Mazur zeta factorization and Dedekind Euler product.}
+Using $-\log(1 - aT) = \sum_{k=1}^\infty \frac{a^k}{k} T^k$ (convergent for $|T| < \min(1, |a|^{-1})$), the polar and equatorial Artin--Mazur dynamical zeta functions are
+\begin{align*}
+Z_{\mathrm{poles},p}(T) &= \exp\!\left(\sum_{k=1}^\infty \frac{1 + \chi_{-4}(p)^k}{k} T^k\right) = \frac{1}{(1 - T)(1 - \chi_{-4}(p)T)},\\
+Z_{S^1,p}(T) &= \exp\!\left(\sum_{k=1}^\infty \frac{p^k - \chi_{-4}(p)^k}{k} T^k\right) = \frac{1 - \chi_{-4}(p)T}{1 - pT}.
+\end{align*}
+Multiplying these two rational functions cancels the character factor $(1 - \chi_{-4}(p)T)$ identically:
+\[
+Z_{\mathrm{poles},p}(T) \cdot Z_{S^1,p}(T) = \frac{1}{(1 - T)(1 - pT)} = Z(\PP^1_{\F_p}, T).
+\]
+Finally, recall that in the Gaussian integers $\Z[i]$, an odd prime $p \equiv 1 \pmod 4$ splits into two primes of norm $p$ (Euler factor $(1 - p^{-s})^{-2}$), an odd prime $p \equiv 3 \pmod 4$ stays inert of norm $p^2$ (Euler factor $(1 - p^{-2s})^{-1} = (1-p^{-s})^{-1}(1+p^{-s})^{-1}$), and $p = 2 = -i(1+i)^2$ is uniquely ramified (Euler factor $(1 - 2^{-s})^{-1}$). Thus for every odd prime $p \ge 3$, $Z_{\mathrm{poles},p}(p^{-s}) = (1 - p^{-s})^{-1}(1 - \chi_{-4}(p)p^{-s})^{-1}$ is identically the $p$-th Euler factor of $\zeta_{\Q(i)}(s) = \zeta(s)L(s,\chi_{-4})$, and taking the absolutely convergent product over all odd primes $p \ge 3$ for $\operatorname{Re}(s) > 1$ yields \eqref{eq:dedekind-euler}.
+\end{proof}
+
+\begin{remark}[The ramified prime $p = 2$]\label{rem:prime-2}
+Recovering the complete Dedekind zeta function $\zeta_{\Q(i)}(s)$ from \eqref{eq:dedekind-euler} requires adjoining the single Euler factor $(1 - 2^{-s})^{-1}$ at the ramified prime $p = 2$ (where $\chi_{-4}(2) = 0$ gives $1 + \chi_{-4}(2)^k = 1$ for $k \ge 1$). In Connes and Consani's framework \cite[\S 7.2, p.~16]{CC6}, this missing factor is not an accidental gap: the prime $p = 2$ is excluded from the odd Frobenius monoid $\Nodd$ precisely because $\epsilon^2 = 1 \neq \epsilon$ (Proposition~\ref{prop:f12-alg}(a)) and $P_2$ breaks twistor $\sigma$-commutation (Proposition~\ref{prop:spinor-base}(c)), mirroring the ramification of $2$ in $\Z[i]$.
+\end{remark}
+
+\begin{remark}[Cross-check against closed-form $L$-values]
+As a numerical sanity check (recorded in Section~\ref{sec:lean}), enumerating all $45$ odd primes $p \le 199$ confirms all $p + 1$ fixed points to chordal residual $< 1.12 \times 10^{-13}$ and Fubini--Study degree integration $\int_{\PP^1} \Fr_p^*\omega_{\mathrm{FS}} = p$ to $< 3.70 \times 10^{-13}$. Deriving $\chi_{-4}(p) = N_1^{\mathrm{poles}}(p) - 1$ purely from the polar fixed-point count over the $9{,}591$ odd primes $p \le 10^5$ reproduces Catalan's constant $L(2,\chi_{-4}) = G$ to error $1.83 \times 10^{-9}$, $L(3,\chi_{-4}) = \pi^3/32$ to error $1.72 \times 10^{-14}$, and $(1-2^{-2})^{-1}\prod_{3 \le p \le 10^5} Z_{\mathrm{poles},p}(p^{-2}) \approx \zeta_{\Q(i)}(2) = \frac{\pi^2}{6}G$ to error $1.21 \times 10^{-6}$.
+\end{remark}
+
+% ============================================================================
+\section{Bosonic--Fermionic Spin-Bundle Obstructions and Weyl Traces}\label{sec:spin-bundles}
+% ============================================================================
+
+In \cite[\S 1, p.~5; \S 6, p.~13]{CC6}, Connes and Consani interpret the pullback of $\C^\times$-equivariant twistor bundles along $\Fr_n$ in Simpson's nonabelian Hodge framework \cite{Simpson}: for $n \equiv 1 \pmod 4$, $\Fr_n$ implements the Adams operation $\psi^n$, while for $n \equiv 3 \pmod 4$, $\Fr_n$ composes $\psi^n$ with the pole-swap passing to the conjugate Hodge filtration. Examining the concrete line bundles $\Osh(k)$ ($k = 2j \in \Z_{\ge 0}$) reveals a sharp parity dichotomy between bosonic (even~$k$) and fermionic (odd~$k$) bundles that is invisible at the projective level $\PP^1(\C)$.
+
+Identify the $(k+1)$-dimensional space of global sections $H^0(\PP^1,\Osh(k)) \cong \Sym^k(\C^2)^\vee$ with homogeneous polynomials of degree $k$ in $(Z_0, Z_1)$, endowed with the monomial basis $e_m := Z_0^{k-m} Z_1^m$ ($0 \le m \le k$). The antilinear quaternionic lift $\tilde{\sigma}(Z_0,Z_1) = (-\bar{Z}_1, \bar{Z}_0)$ induces the antilinear pullback $(\tilde{\sigma}^* P)(Z_0,Z_1) := \overline{P(\tilde{\sigma}(Z_0,Z_1))}$, which acts on basis vectors by
+\begin{equation}\label{eq:sigma-star-basis}
+(\tilde{\sigma}^* e_m)(Z_0,Z_1) = \overline{(-\bar{Z}_1)^{k-m} \bar{Z}_0^m} = (-1)^{k-m} Z_0^m Z_1^{k-m} = (-1)^{k-m} e_{k-m}.
+\end{equation}
+Similarly, the Adams pullback $\mathcal{A}_{n,k} := \Ftilde_n^*$ sending $P \in H^0(\PP^1,\Osh(k))$ to $(\mathcal{A}_{n,k} P)(Z) := P(\Ftilde_n(Z)) \in H^0(\PP^1,\Osh(nk))$ acts on the monomial basis by
+\begin{equation}\label{eq:adams-basis}
+\mathcal{A}_{n,k}(e_m) =
+\begin{cases}
+e_{nm}, & n \equiv 1 \pmod 4,\\
+(-1)^m e_{n(k-m)}, & n \equiv 3 \pmod 4.
+\end{cases}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+We prove parts~(a)--(d) in order.
+
+\emph{Part (a).} Applying \eqref{eq:sigma-star-basis} twice gives
+\[
+(\tilde{\sigma}^*)^2(e_m) = (-1)^{k-m}\tilde{\sigma}^*(e_{k-m}) = (-1)^{k-m}(-1)^m e_m = (-1)^k e_m,
+\]
+so $(\tilde{\sigma}^*)^2 = (-1)^k\id$ (a real structure on $\Osh(k)$ for even~$k$ and a quaternionic structure for odd~$k$). For $\tilde{\sigma}^*$-commutation, since $\Ftilde_n$ commutes strictly with $\tilde{\sigma}$ by Proposition~\ref{prop:spinor-base}(b), for every $P \in H^0(\PP^1,\Osh(k))$ and $Z \in \C^2$,
+\[
+\bigl(\tilde{\sigma}^*(\mathcal{A}_{n,k} P)\bigr)(Z)
+= \overline{P\bigl(\Ftilde_n(\tilde{\sigma}(Z))\bigr)}
+= \overline{P\bigl(\tilde{\sigma}(\Ftilde_n(Z))\bigr)}
+= (\tilde{\sigma}^* P)\bigl(\Ftilde_n(Z)\bigr)
+= \bigl(\mathcal{A}_{n,k}(\tilde{\sigma}^* P)\bigr)(Z).
+\]
+For the composition law \eqref{eq:bundle-cocycle}, Proposition~\ref{prop:spinor-base}(d) and homogeneity of degree~$k$ give
+\begin{align*}
+\bigl((\mathcal{A}_{n,mk} \circ \mathcal{A}_{m,k})(P)\bigr)(Z)
+&= (\mathcal{A}_{m,k} P)\bigl(\Ftilde_n(Z)\bigr)
+= P\bigl(\Ftilde_m(\Ftilde_n(Z))\bigr)\\
+&= P\bigl(c(m,n)\,\Ftilde_{mn}(Z)\bigr)
+= c(m,n)^k\, (\mathcal{A}_{mn,k} P)(Z).
+\end{align*}
+Hence $c(m,n)^k = +1$ identically for even $k$, whereas for odd $k$ we have $c(m,n)^k = c(m,n) = -1$ whenever $m \equiv n \equiv 3 \pmod 4$.
+
+\emph{Part (b).} Consider any rescaled spinor lift $\Ftilde_n^{\lambda}(Z) := \lambda_n \Ftilde_n(Z)$ with $\lambda_n \in K$. Since $\Ftilde_m$ is homogeneous of degree~$m$ in $(Z_0, Z_1)$,
+\[
+\Ftilde_m^{\lambda}\bigl(\Ftilde_n^{\lambda}(Z)\bigr)
+= \lambda_m \Ftilde_m\bigl(\lambda_n \Ftilde_n(Z)\bigr)
+= \lambda_m \lambda_n^m\,\Ftilde_m\bigl(\Ftilde_n(Z)\bigr)
+= \lambda_m \lambda_n^m c(m,n)\,\Ftilde_{mn}(Z).
+\]
+Equivalently, on the graded coordinate ring $\bigoplus_{k \ge 0} H^0(\PP^1,\Osh(k)) = K[Z_0,Z_1]$, the multiplicative ring endomorphisms $\mathcal{A}_{n,k}^{\lambda} := \lambda_n^k \mathcal{A}_{n,k}$ satisfy $\mathcal{A}_{n,mk}^{\lambda} \circ \mathcal{A}_{m,k}^{\lambda} = (\lambda_m \lambda_n^m c(m,n))^k \mathcal{A}_{mn,k}$. Thus the spinor lift (and every odd-$k$ fermionic bundle) satisfies the strict semigroup law if and only if $\lambda$ obeys \eqref{eq:twisted-coboundary}.
+
+Now suppose $M \ge 1$ is an arbitrary positive integer, $K$ is any commutative ring in which $2x = 0 \implies x = 0$, and $\lambda\colon \Nodd \to K$ satisfies $\lambda_a = \lambda_b$ whenever $a \equiv b \pmod M$, together with \eqref{eq:twisted-coboundary} for all $m,n \in \Nodd$. Set
+\[
+n := 4M - 1, \qquad m := 4M + 1.
+\]
+Evaluating \eqref{eq:twisted-coboundary} at $(1, n)$ (where $c(1,n) = +1$) gives $\lambda_1 \lambda_n = \lambda_n$. Both $m$ and $n$ are positive odd integers, with $m \equiv 1 \pmod 4$, $n \equiv 3 \pmod 4$, and $m \equiv 1 \pmod M$. Moreover,
+\[
+mn = 16M^2 - 1 \equiv -1 \equiv 4M - 1 = n \pmod M,
+\qquad
+n^2 = 16M^2 - 8M + 1 \equiv 1 \pmod M.
+\]
+Evaluating \eqref{eq:twisted-coboundary} at $(m, n) = (4M+1, 4M-1)$ (where $c(m,n) = +1$, $\lambda_m = \lambda_1$, and $\lambda_{mn} = \lambda_n$) and using $\lambda_1 \lambda_n = \lambda_n$ gives
+\begin{equation}\label{eq:modM-1}
+\lambda_n = \lambda_1 \lambda_n^{4M+1} = (\lambda_1 \lambda_n)\lambda_n^{4M} = \lambda_n^{4M+1}.
+\end{equation}
+Evaluating \eqref{eq:twisted-coboundary} at $(n, n) = (4M-1, 4M-1)$ (where $c(n,n) = -1$ and $\lambda_{n^2} = \lambda_1$) gives
+\begin{equation}\label{eq:modM-2}
+-\lambda_n \cdot \lambda_n^{4M-1} = \lambda_1 \implies \lambda_n^{4M} = -\lambda_1.
+\end{equation}
+Multiplying \eqref{eq:modM-2} by $\lambda_n$ and using $\lambda_1 \lambda_n = \lambda_n$ together with \eqref{eq:modM-1} yields $\lambda_n = \lambda_n^{4M+1} = -\lambda_1 \lambda_n = -\lambda_n$, so $2\lambda_n = 0$. Since $2$ is not a zero-divisor in $K$, $\lambda_{4M-1} = 0$, showing in particular that no $K^\times$-valued congruence rescaling exists.
+
+\emph{Part (c).} The additive function $s(n) = \sum_{p \equiv 3 \pmod 4} v_p(n)$ satisfies $s(mn) = s(m) + s(n)$ for all $m,n \in \Nodd$, and $n \equiv 3 \pmod 4$ if and only if $s(n)$ is odd (since every prime $p \equiv 1 \pmod 4$ contributes $0$ to $s(n)$ and $1$ modulo~$4$, while each prime $p \equiv 3 \pmod 4$ flips the residue modulo~$4$). For any nonnegative integers $a,b$, writing $a = 2q_a + r_a$ and $b = 2q_b + r_b$ with $r_a, r_b \in \{0,1\}$ yields
+\[
+\left\lfloor \frac{a + b}{2} \right\rfloor = q_a + q_b + r_a r_b = \left\lfloor \frac{a}{2} \right\rfloor + \left\lfloor \frac{b}{2} \right\rfloor + (a \bmod 2)(b \bmod 2).
+\]
+Setting $a = s(m)$ and $b = s(n)$, and noting that $\eta(n)^m = \eta(n)$ because $\eta(n) \in \{\pm 1\}$ and $m$ is odd, we obtain
+\[
+\eta(mn) = (-1)^{\lfloor (s(m)+s(n))/2 \rfloor}
+= \eta(m)\,\eta(n)\,(-1)^{(s(m)\bmod 2)(s(n)\bmod 2)}
+= \eta(m)\,\eta(n)^m\,c(m,n).
+\]
+Since $\eta(n) \in \{\pm 1\} \subset \R^\times$, $\Ftilde_n^\eta = \eta(n)\Ftilde_n$ commutes strictly with $\tilde{\sigma}$ and satisfies $\Ftilde_m^\eta \circ \Ftilde_n^\eta = \Ftilde_{mn}^\eta$ on $\C^2$ (and on every $\Osh(k)$). For any odd prime $p$, $s(p) \in \{0,1\}$, so $\lfloor s(p)/2 \rfloor = 0$ and $\eta(p) = +1$; thus $\Ftilde_p^\eta = \Ftilde_p$. Because $c(p,q) = c(q,p)$ is symmetric, the prime lifts $\{\Ftilde_p\}_{p \ge 3}$ commute pairwise on $\C^2$, so by the universal property of the free commutative monoid $\Nodd = \bigoplus_{p \ge 3} \Z_{\ge 0}$, $\Ftilde^\eta$ is the unique strict $\Nodd$-action agreeing with $\Ftilde_p$ at every odd prime $p$. If $\lambda\colon \Nodd \to \{\pm 1\}$ is any other sign solution to \eqref{eq:twisted-coboundary}, then $\chi(n) := \lambda(n)\eta(n)$ satisfies $\chi(mn) = \chi(m)\chi(n)$, classifying all $\{\pm 1\}$-solutions as $\eta \cdot \Hom_{\mathrm{Mon}}(\Nodd, \{\pm 1\})$. By part~(b), no solution is congruence-periodic; concretely, $5 \equiv 9 \equiv 1 \pmod 4$, yet $s(5) = 0$ gives $\eta(5) = +1$ while $s(9) = s(3^2) = 2$ gives $\eta(9) = -1$.
+
+\emph{Part (d).} Define $\tilde{\alpha}(Z_0, Z_1) := (Z_1, -Z_0)$ and $\operatorname{Pow}_n(Z_0,Z_1) := (Z_0^n, Z_1^n)$. Clearly $\tilde{\alpha} \in \mathrm{SU}(2) \cap \mathrm{SL}_2(\Z)$ lifts Connes--Consani's geometric inversion $\alpha(z) = -1/z$, satisfies $\tilde{\alpha}^2 = -\id_{\C^2}$, and satisfies $\Ftilde_n = \tilde{\alpha}^{(1-\chi_{-4}(n))/2} \circ \operatorname{Pow}_n$. Pullback on $H^0(\PP^1,\Osh(k))$ therefore factors as $\mathcal{A}_{n,k} = \operatorname{Pow}_n^* \circ W_{k,n}$ with $W_{k,n} = (\tilde{\alpha}^*)^{(1-\chi_{-4}(n))/2} \in \End(H^0(\PP^1,\Osh(k)))$. On the basis $e_m = Z_0^{k-m} Z_1^m$,
+\[
+(W_k e_m)(Z_0,Z_1) := e_m(Z_1, -Z_0) = Z_1^{k-m}(-Z_0)^m = (-1)^m e_{k-m},
+\]
+so $W_k^2(e_m) = (-1)^m (-1)^{k-m} e_m = (-1)^k e_m$. The diagonal entry of $W_k$ at index $m$ is $(-1)^m$ if $2m = k$ and $0$ otherwise. Thus for odd $k = 2j + 1$ no diagonal entry exists and $\Tr(W_{2j+1}) = 0$, whereas for even $k = 2j$ the unique diagonal entry at $m = j$ gives $\Tr(W_{2j}) = (-1)^j$. In particular, for $k = 1$, $W_{1,p} = \id$ has trace $2$ when $p \equiv 1 \pmod 4$ and $W_{1,p} = W_1$ has trace $0$ when $p \equiv 3 \pmod 4$, matching $1 + \chi_{-4}(p) = \#\Fix_{\{0,\infty\}}(\Fr_p)$.
+\end{proof}
+
+\begin{remark}[Failure of naive $i$-rescaling and non-multiplicative linear lifts]\label{rem:linear-vs-mult}
+Two instructive subtleties illuminate Theorem~\ref{thm:2}(b):
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For a \emph{linear} $2$-cocycle equation $\mu_m \mu_n c(m,n) = \mu_{mn}$ (without the exponent $m$ on $\mu_n$), setting $\mu_n = i$ for $n \equiv 3 \pmod 4$ and $\mu_n = 1$ for $n \equiv 1 \pmod 4$ would untwist $c(m,n)$ over $\C^\times$. On $\C^2$, however, homogeneity of degree~$m$ turns $\lambda_n = i$ ($n \equiv 3 \bmod 4$) into $\lambda_m \lambda_n^m c(m,n) = i \cdot i^m (-1) = i^{m+1}(-1) = -1$ for $m \equiv n \equiv 3 \pmod 4$: multiplying $\Ftilde_n$ by $i$ fails to remove the fermionic cocycle \emph{and} additionally breaks $\tilde{\sigma}^*$-commutation on fermions, flipping $\tilde{\sigma}^* \circ \mathcal{A}_{n,k}^{(i)} = (-1)^k \mathcal{A}_{n,k}^{(i)} \circ \tilde{\sigma}^*$.
+\item Even if one discards the graded-ring structure and rescales the individual linear maps $\mathcal{A}_{n,1}\colon H^0(\Osh(1)) \to H^0(\Osh(n))$ by scalars $\mu_n \in \C^\times$, imposing $\tilde{\sigma}^*$-equivariance forces $\bar{\mu}_n = \mu_n$ (since $\tilde{\sigma}^*$ is antilinear), i.e.\ $\mu_n \in \R^\times$. In $\R^\times$, the linear coboundary equation $\mu_m \mu_n c(m,n) = \mu_{mn}$ still has no congruence-periodic solution of any finite modulus $M \ge 1$, because evaluating at $m = n = 4M - 1$ forces $\mu_{4M-1}^2 = -1$.
+\end{enumerate}
+\end{remark}
+
+Table~\ref{tab:spin-bundles} summarizes the bosonic--fermionic invariants of $\Osh(k)$ for $0 \le k \le 4$ ($0 \le j \le 2$), verified symbolically over $\Z$ and numerically in Section~\ref{sec:lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Bosonic vs.\ fermionic spin-$j$ bundle invariants on $\PP^1(\C)$ for $\Osh(k)$ ($k = 2j$). The ``Cocycle $(-1)$ pairs'' column counts pairs $(m,n) \in \{1,3,5,7,9,11,13\}^2$ where $\mathcal{A}_{n,mk}\circ\mathcal{A}_{m,k} = -\mathcal{A}_{mn,k}$.}
+\label{tab:spin-bundles}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Bundle & Spin $j$ & Parity & $\dim H^0$ & $(\tilde{\sigma}^*)^2$ & Cocycle $(-1)$ pairs & $\Tr(W_{k,p} \mid p \equiv 3 \bmod 4)$ \\
+\midrule
+$\Osh(0)$ & $0$ & Bosonic & $1$ & $+1$ & $0 / 49$ & $+1$ \\
+$\Osh(1)$ & $\tfrac{1}{2}$ & \textbf{Fermionic} & $2$ & $\mathbf{-1}$ & $\mathbf{9 / 49}$ & $\mathbf{0}$ \\
+$\Osh(2)$ & $1$ & Bosonic & $3$ & $+1$ & $0 / 49$ & $-1$ \\
+$\Osh(3)$ & $\tfrac{3}{2}$ & \textbf{Fermionic} & $4$ & $\mathbf{-1}$ & $\mathbf{9 / 49}$ & $\mathbf{0}$ \\
+$\Osh(4)$ & $2$ & Bosonic & $5$ & $+1$ & $0 / 49$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Tropical Obstruction and \texorpdfstring{$p$}{p}-Perfected Descent of \texorpdfstring{$B^{\varphi = p^r}$}{B\textasciicircum\{phi=p\textasciicircum r\}} to \texorpdfstring{$C_p$}{C\_p}}\label{sec:tropical}
+% ============================================================================
+
+We now turn to the open question of Connes and Consani \cite[\S 5, pp.~28--29]{CC5} on the tropicalization of Fargues--Fontaine Frobenius eigenspaces $B^{\varphi = p^r}$ and their descent to the periodic orbit $C_p = \R_+^\times/p^{\Z}$.
+
+\subsection{Scaling-equivariant Gauss valuations and perspective duality}\label{subsec:gauss-val}
+
+Let $F$ be an algebraically closed perfectoid field of characteristic $p$ with valuation $v_F\colon F \to \R \cup \{\infty\}$ and valuation ring $\Osh_F = \{a \in F : v_F(a) \ge 0\}$ with maximal ideal $\mathfrak{m}_F = \{a \in F : v_F(a) > 0\}$ and residue field $k_F = \Osh_F/\mathfrak{m}_F$. Choose a compatible system $\varepsilon = (1, \zeta_p, \zeta_{p^2}, \dots) \in 1 + \mathfrak{m}_F$ of primitive $p$-power roots of unity (in an untilt of $F$ such as $\C_p$) and normalize $v_F$ by $v_F(\varepsilon - 1) = \frac{p}{p-1}$, matching the standard $p$-adic normalization $v_p(p) = 1$ via $|\zeta_{p^n} - 1|_p = p^{-1/(p^{n-1}(p-1))}$. Let $\Ainf = W(\Osh_F)$ be the Witt vector ring, so every element of $\Ainf[1/p, 1/[\varpi]]$ (for a pseudouniformizer $\varpi \in \mathfrak{m}_F \setminus \{0\}$) has a unique Teichm\"uller expansion $f = \sum_{n \gg -\infty} [a_n]p^n$ with $a_n \in F$ and $v_F(a_n)$ bounded below.
+
+For each logarithmic radius $s \in (0,\infty)$, define the normalized Fargues--Fontaine Gauss valuation
+\begin{equation}\label{eq:vs-ff}
+v_s\!\left(\sum_{n \gg -\infty} [a_n] p^n\right) := \inf_{n \in \Z}\bigl(n + v_F(a_n)\, s\bigr),
+\end{equation}
+which satisfies $v_s(p) = 1$, $v_s([a]) = v_F(a)s$, and corresponds to the multiplicative Gauss norm $|f|_\rho = p^{-v_s(f)}$ at $\rho = p^{-s} \in (0,1)$ in \cite{FF}. For every compact interval $I = [a,b] \subset (0,\infty)$, the Banach completion $B_I$ of $\Ainf[1/p, 1/[\varpi]]$ with respect to $\sup_{s \in I} |{\cdot}|_{p^{-s}}$ carries $v_s$ as a continuous multiplicative valuation for all $s \in I$ \cite{FF}, and the Fr\'echet ring $B := \bigcap_{I \subset (0,\infty)} B_I$ carries the Witt-vector Frobenius automorphism $\varphi([a_n]p^n) = [a_n^p]p^n$ and the continuous family $\{v_s\}_{s > 0}$. Following \cite[\S 5, p.~29]{CC5}, define the tropicalization
+\[
+\tau(f)(s) := -v_s(f) = \sup_{n \in \Z}\bigl(-n - v_F(a_n)\, s\bigr) \qquad (f \in B \setminus \{0\},\; s > 0).
+\]
+
+\begin{remark}[Perspective duality with Lurie's valuation coordinate]\label{rem:lurie-duality}
+In \cite[\S 5, pp.~28--29]{CC5}, Connes and Consani cite \cite[Lecture~11, Proposition~5]{Lurie}, which uses the reciprocal parametrization $\lambda = 1/s$:
+\[
+v_\lambda^{\mathrm{Lurie}}\!\left(\sum_{n} [a_n]p^n\right) := \inf_{n \in \Z}\bigl(v_F(a_n) + n\lambda\bigr) = \lambda\, v_{1/\lambda}(f).
+\]
+The two tropicalizations are related by the exact projective perspective transform $\tau(f)(s) = s\,\tau^{\mathrm{Lurie}}(f)(1/s)$ (where $\tau^{\mathrm{Lurie}}(f)(\lambda) := -v_\lambda^{\mathrm{Lurie}}(f)$). This coordinate change exchanges slopes and intercepts:
+\begin{itemize}
+\item In the \emph{scaling-equivariant coordinate $s$}, Frobenius acts by pure multiplicative scaling $\tau(\varphi(f))(s) = \tau(f)(ps)$ (matching the multiplicative action of $\N^\times$ on $[0,\infty)$ in the scaling site $\Ssite = [0,\infty)\rtimes\N^\times$) and scalar multiplication by $p^r$ acts by additive shift $\tau(p^r f)(s) = \tau(f)(s) - r$. On Laurent polynomials in $\Q_p[[\varpi]^{\pm 1}]$ with $v_F(\varpi) = 1$, slopes are integers, whereas on Frobenius eigenspaces $B^{\varphi = p^r}$ ($r \ge 1$), Theorem~\ref{thm:3}(b)--(c) shows that slopes necessarily lie in $\Z[1/p] \setminus \Z$.
+\item In \emph{Lurie's coordinate $\lambda = 1/s$}, slopes of $\tau^{\mathrm{Lurie}}(f)(\lambda)$ are always integers $n \in \Z$ on every compact interval, while Frobenius acts by the degree-$1$ perspective transformation $\tau^{\mathrm{Lurie}}(\varphi(f))(\lambda) = p\,\tau^{\mathrm{Lurie}}(f)(\lambda/p)$ and $\tau^{\mathrm{Lurie}}(p^r f)(\lambda) = \tau^{\mathrm{Lurie}}(f)(\lambda) - r\lambda$. For Fontaine's period $t$, under the standard normalization $v_F(\varepsilon - 1) = \frac{p}{p-1}$, one has $\tau^{\mathrm{Lurie}}(t)(\lambda) = \sup_{j \in \Z}(j\lambda - \frac{p}{p-1}p^j)$ (and in the rescaled dual coordinate $\mu := 1/u = \frac{p-1}{p}\lambda$, $\mu\,\tau(t)(1/\mu) = \sup_{j \in \Z}(j\mu - p^j)$), which has integer slopes $j \in \Z$ and intercepts in $-\frac{p}{p-1}\Z[1/p]_{>0}$ (resp.\ $-\Z[1/p]_{>0}$).
+\end{itemize}
+Crucially, both coordinates yield the \emph{exact same} $C_p$-periodic function (up to the additive constant $\log_p(\frac{p}{p-1})$ when passing between $s$ and $u = \frac{p}{p-1}s$):
+\[
+\psi_r(f)(s) = \tau(f)(s) + r\log_p(s) = \frac{\tau^{\mathrm{Lurie}}(f)(\lambda)}{\lambda} - r\log_p(\lambda) \qquad (\lambda = 1/s).
+\]
+\end{remark}
+
+\subsection{Purely tropical vanishing and the sharp integer-slope obstruction}\label{subsec:obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}(a) and (b)]
+\emph{Part (a).} On the dense subring $\Ainf[1/p, 1/[\varpi]]$, for any $f = \sum_n [a_n]p^n$ we have $v_F(a_n^p) = p\,v_F(a_n)$, whence
+\[
+v_s(\varphi(f)) = \inf_n\bigl(n + p\,v_F(a_n)s\bigr) = \inf_n\bigl(n + v_F(a_n)(ps)\bigr) = v_{ps}(f),
+\]
+and $v_s(p^r f) = \inf_n((n+r) + v_F(a_n)s) = v_s(f) + r$. By continuity of $v_s$ on each Banach space $B_I$, both identities extend to all nonzero $f \in B$, giving $\tau(\varphi(f))(s) = \tau(f)(ps)$ and $\tau(p^r f)(s) = \tau(f)(s) - r$. If $f \in B^{\varphi = p^r} \setminus \{0\}$, then $\tau(f)$ is finite and convex (as a pointwise supremum of affine functions, or limit thereof) and obeys \eqref{eq:trop-auto}: $\tau(f)(ps) = \tau(f)(s) - r$. Consequently,
+\[
+\psi_r(f)(ps) = \tau(f)(ps) + r\log_p(ps) = \bigl(\tau(f)(s) - r\bigr) + \bigl(r\log_p(s) + r\bigr) = \psi_r(f)(s),
+\]
+so $\psi_r(f)$ is strictly $p^{\Z}$-invariant and descends to a continuous function on $C_p = \R_+^\times/p^{\Z}$.
+
+Now let $\tau\colon (0,\infty) \to \R$ be \emph{any} finite convex function satisfying $\tau(ps) = \tau(s) - r$ for all $s > 0$ (with $p \ge 2$). Every finite convex function on an open interval has a finite, non-decreasing right derivative $\tau'_+(s)$ at every $s > 0$. Differentiating $\tau(ps) = \tau(s) - r$ from the right yields
+\begin{equation}\label{eq:slope-scaling}
+p\,\tau'_+(ps) = \tau'_+(s) \qquad \text{for all } s > 0.
+\end{equation}
+Since $ps > s$ and $\tau'_+$ is non-decreasing by convexity, $\tau'_+(s) \le \tau'_+(ps)$, so \eqref{eq:slope-scaling} gives $(p-1)\tau'_+(ps) \le 0$. As $p \ge 2$, we obtain $\tau'_+(ps) \le 0$, and hence $\tau'_+(s) \le 0$ for all $s > 0$. Since a finite convex function is locally absolutely continuous with $\tau(b) - \tau(a) = \int_a^b \tau'_+(x)\,dx$, it follows that $\tau$ is non-increasing on $(0,\infty)$. Evaluating at $ps > s$ gives
+\[
+-r = \tau(ps) - \tau(s) \le 0 \implies r \ge 0.
+\]
+Thus no nonzero $f \in B^{\varphi = p^r}$ can exist when $r < 0$, yielding a purely tropical proof of the Fargues--Fontaine vanishing theorem $B^{\varphi = p^r} = 0$ ($r < 0$). Moreover, if $r = 0$, then $\int_s^{ps} \tau'_+(x)\,dx = \tau(ps) - \tau(s) = 0$ with $\tau'_+ \le 0$ forces $\tau'_+ \equiv 0$, so $\tau$ is constant (matching $B^{\varphi = 1} = \Q_p$).
+
+\emph{Part (b).} Assume in addition that $\tau'_+(s) \in \Z$ for every $s > 0$ (which holds for every global section of Connes--Consani's unperfected structure sheaf $\Osh_{\Ssite}$). Fix any $s_0 > 0$ and set $a_k := \tau'_+(p^k s_0) \in \Z$ for $k \in \Z_{\ge 0}$. By \eqref{eq:slope-scaling}, $p\,a_{k+1} = a_k$ for all $k \ge 0$, so $p^k \mid a_0$ in $\Z$ for every $k \ge 0$. Since $p \ge 2$, this forces $a_0 = \tau'_+(s_0) = 0$. As $s_0 > 0$ was arbitrary, $\tau'_+ \equiv 0$ identically on $(0,\infty)$. By local absolute continuity of convex functions, $\tau$ is constant on $(0,\infty)$, forcing $-r = \tau(ps) - \tau(s) = 0$, contradicting $r \ge 1$.
+\end{proof}
+
+\begin{remark}
+Notice that Theorem~\ref{thm:3}(b) does not require $\tau$ to have only finitely many breakpoints: even an infinite-breakpoint convex function on $(0,\infty)$ cannot satisfy \eqref{eq:trop-auto} for $r \ge 1$ if its slopes remain in $\Z$. The obstruction is strictly $p$-adic divisibility of slopes along $p^{\Z}$-orbits.
+\end{remark}
+
+\subsection{Exact tropicalization of Fontaine's period and \texorpdfstring{$p$}{p}-perfected resolution}\label{subsec:fontaine}
+
+In \cite[Propositions~2.1--2.2, pp.~5--6]{CC5}, the stalk of the $\FFone$-arithmetic curve $(\Spec\Z)_{\FFone}$ at the prime $p$ is $\mathcal{F}_p = \FFone[T^{H_p^+}]$, obtained algebraically by localizing $\FFone[T^{\Z_+}]$ with respect to the $p$-th power Frobenius map $x \mapsto x^p$, so that its exponent group is the $p$-perfected group $H_p = \Z[1/p]$. In the characteristic-$1$ structure sheaf $\Osh_{\Ssite}$ of the scaling site \cite{CC2}, tropical multiplication is pointwise addition $(f \odot g)(s) = f(s) + g(s)$, under which the $p$-th power Frobenius endomorphism is $f \mapsto p \cdot f$. Localizing $\Osh_{\Ssite}$ with respect to $f \mapsto p \cdot f$ defines the $p$-perfected tropical sheaf
+\[
+\Osh_{\Ssite,p} := \varinjlim \bigl(\Osh_{\Ssite} \xrightarrow{\,\cdot p\,} \Osh_{\Ssite} \xrightarrow{\,\cdot p\,} \cdots\bigr),
+\]
+whose sections on $(0,\infty)$ are precisely the continuous, convex, locally finitely piecewise-affine functions with slopes in $H_p = \Z[1/p]$ (equivalently $\Osh_{\Ssite} \otimes_{\Z} \Z[1/p]$ at the level of the additive monoid of piecewise-affine functions). We now prove from first principles---valid uniformly for every prime $p \ge 2$, including $p = 2$---that Fontaine's period $t = \log([\varepsilon]) \in B^{\varphi = p}$ defines a canonical global section of $\Osh_{\Ssite,p}$ solving \eqref{eq:trop-auto} at $r = 1$.
+
+\begin{proposition}[Exact Gauss valuation of Fontaine's period $t = \log({[\varepsilon]})$]\label{prop:fontaine-val}
+For every $s > 0$, the Gauss valuation \eqref{eq:vs-ff} of Fontaine's period $t = \log([\varepsilon]) \in \Bcris \subset B^{\varphi = p}$ is given identically by
+\begin{equation}\label{eq:vs-t-exact}
+v_s(t) = \inf_{j \in \Z}\left(-j + p^j \frac{p}{p-1}\, s\right).
+\end{equation}
+Equivalently, in the rescaled radius $u := \frac{p}{p-1} s > 0$, $\tau(t)(u) = \sup_{j \in \Z}(j - p^j u)$.
+\end{proposition}
+
+\begin{proof}
+Consider Fontaine's cyclotomic distinguished element $\xi_0 := \frac{[\varepsilon] - 1}{[\varepsilon^{1/p}] - 1} = \sum_{a=0}^{p-1} [\varepsilon^{a/p}] \in \Ainf$, and set $\xi_n := \varphi^{-n}(\xi_0) = \frac{[\varepsilon^{1/p^n}] - 1}{[\varepsilon^{1/p^{n+1}}] - 1}$ for all $n \in \Z$.
+
+\emph{Step 1: Exact valuation of $\xi_n$.}
+Modulo $p\Ainf$, writing $y = \varepsilon^{1/p} - 1 \in \mathfrak{m}_F$, the characteristic-$p$ identity $\sum_{a=0}^{p-1} (1 + y)^a = ((1+y)^p - 1)/y = y^{p-1}$ shows that the $0$-th Teichm\"uller coefficient of $\xi_0$ is $a_0 = (\varepsilon^{1/p} - 1)^{p-1} \in \mathfrak{m}_F$. Since $v_F(\varepsilon - 1) = \frac{p}{p-1}$, we have $v_F(\varepsilon^{1/p} - 1) = \frac{1}{p-1}$ and hence $v_F(a_0) = (p-1)\cdot \frac{1}{p-1} = 1$. Write $\xi_0 = [a_0] + p\, u_0$ with $u_0 \in \Ainf$. Under the reduction map $\pi\colon W(\Osh_F) \to W(k_F)$ induced by $\Osh_F \to \Osh_F/\mathfrak{m}_F = k_F$, we have $\pi([\varepsilon^{a/p}]) = [1] = 1$ for every $a$ and $\pi([a_0]) = 0$, so $p\,\pi(u_0) = \pi(\xi_0) = p$ in $W(k_F)$. Because $W(k_F)$ is $p$-torsion-free, $\pi(u_0) = 1$; therefore the $0$-th Teichm\"uller coefficient of $u_0$ is a unit in $\Osh_F^\times$ (valuation~$0$), and $u_0 \in \Ainf^\times$. In the Teichm\"uller expansion $\xi_0 = \sum_{m \ge 0} [a_m]p^m$, the $m = 0$ term contributes $0 + v_F(a_0)s = s$, the $m = 1$ term contributes $1 + 0\cdot s = 1$, and every $m \ge 2$ term contributes $m + v_F(a_m)s \ge 2 > 1$. Therefore
+\begin{equation}\label{eq:vs-xi}
+v_s(\xi_0) = \min(1, s),
+\qquad
+v_s(\xi_n) = v_{p^{-n}s}(\xi_0) = \min(1, p^{-n}s) \qquad (n \in \Z,\; s > 0).
+\end{equation}
+
+\emph{Step 2: Uniform convergence and infinite product factorization of $t$ in $B_I$.}
+For any $b \in \mathfrak{m}_F$, the Witt vector difference $[1 + b] - [1] = \sum_{m \ge 0} [c_m]p^m \in W(\Osh_F)$ has Witt coordinates $x_m = c_m^{p^m} = P_m(b)$ given by universal polynomials $P_m \in \Z[b]$ satisfying $P_m(0) = 0$ (since $[1] - [1] = 0$). Hence $b \mid P_m(b)$ in $\Osh_F$, giving $v_F(c_m) = p^{-m}v_F(P_m(b)) \ge p^{-m}v_F(b)$ for every $m \ge 0$. Applying this to $X_N := [\varepsilon^{p^N}] - 1$ (where $b_N = \varepsilon^{p^N} - 1$ has $v_F(b_N) = \frac{p^{N+1}}{p-1}$) yields, uniformly on every compact interval $I = [a,b] \subset (0,\infty)$ ($s \ge a > 0$),
+\[
+v_s(X_N) \ge \inf_{m \ge 0}\left(m + \frac{p^{N+1-m}}{p-1}\,a\right)
+\ge \min\!\left(\frac{3}{4}N,\; \frac{p^{N/4}a}{p-1}\right)
+\]
+(splitting at $m \le \frac{3}{4}N$ vs.\ $m > \frac{3}{4}N$). In particular, $v_s(X_N) > 1$ for all sufficiently large $N$, so $\log(1 + X_N) = \sum_{m=1}^\infty (-1)^{m-1} X_N^m/m$ converges in $B_I$ and satisfies $p^{-N}\log(1 + X_N) = \log([\varepsilon]) = t \in B$. Using $v_p(m) \le \log_p(m) \le m - 1$ for all $m \ge 2$ (valid for every prime $p \ge 2$), each tail term has $v_s(X_N^m/m) \ge m v_s(X_N) - (m-1) \ge 2v_s(X_N) - 1$, whence
+\[
+v_s\!\left(t - \frac{X_N}{p^N}\right) = v_s\!\left(\frac{\log(1+X_N) - X_N}{p^N}\right) \ge 2v_s(X_N) - 1 - N \xrightarrow{\;N \to \infty\;} +\infty
+\]
+uniformly on $I$ (since $2\cdot\frac{3}{4}N - N = \frac{1}{2}N \to \infty$ and $\frac{2p^{N/4}a}{p-1} - N \to \infty$). By telescoping $\prod_{k=1}^N \varphi^k(\xi_0) = \prod_{k=1}^N \xi_{-k} = X_N/([\varepsilon]-1)$, we obtain the convergent product factorization in $B = \bigcap_I B_I$ \cite{FF}:
+\begin{equation}\label{eq:t-product}
+t = \log([\varepsilon]) = \lim_{N \to \infty} \frac{[\varepsilon^{p^N}] - 1}{p^N} = ([\varepsilon] - 1)\prod_{k=1}^\infty \frac{\varphi^k(\xi_0)}{p}.
+\end{equation}
+Moreover, by \eqref{eq:vs-xi}, $v_s(\varphi^k(\xi_0)/p) = \min(0, p^k s - 1)$, which vanishes identically once $p^k s \ge 1$ (so $v_s(X_N/p^N)$ is already stationary for all $N \ge \max(1, -\log_p s)$).
+
+Now fix $s > 0$. For any integer $M \ge 1$, telescoping in the opposite direction gives $[\varepsilon] - 1 = ([\varepsilon^{1/p^M}] - 1)\prod_{n=0}^{M-1} \xi_n$. Since $[\varepsilon^{1/p^M}] - 1 \equiv [\varepsilon^{1/p^M} - 1] \pmod{p\Ainf}$ (for every prime $p \ge 2$, including $p = 2$) and $v_F(\varepsilon^{1/p^M} - 1) = \frac{p}{p-1}p^{-M}$, choosing $M$ large enough that $\frac{p}{p-1}p^{-M} s < 1$ ensures that the $m = 0$ Teichm\"uller term strictly dominates every $m \ge 1$ term (each having valuation $\ge 1$), yielding
+\[
+v_s\bigl([\varepsilon^{1/p^M}] - 1\bigr) = \frac{p}{p-1} p^{-M} s.
+\]
+
+\emph{Step 3: Exact summation.}
+Choose $M, N \ge 1$ sufficiently large that $\frac{p}{p-1}p^{-M} s < 1$ and $p^N s \ge 1$. Let $J \in \Z$ be the unique integer such that $p^{J-1} s \le 1 < p^J s$, enlarging $M, N$ if necessary so that $-(M-1) \le J - 1$ and $J \le N$. By multiplicativity of $v_s$ on $B_I$, \eqref{eq:vs-xi} and \eqref{eq:t-product} give
+\begin{align*}
+v_s(t)
+&= \frac{p}{p-1}p^{-M} s + \sum_{n=0}^{M-1} \min(1, p^{-n} s) + \sum_{k=1}^N \min(0, p^k s - 1)\\
+&= \frac{p}{p-1}p^{-M} s + \sum_{r=-(M-1)}^{0} \min(1, p^r s) + \sum_{r=1}^{N} \bigl(\min(1, p^r s) - 1\bigr).
+\end{align*}
+Splitting at $r = J$, we have $\min(1, p^r s) = p^r s$ for $r \le J - 1$ and $\min(1, p^r s) = 1$ for $r \ge J$. The geometric sum telescopes identically independently of $M$:
+\[
+\frac{p}{p-1}p^{-M} s + \sum_{r=-(M-1)}^{J-1} p^r s
+= \left(\frac{p^{-(M-1)}}{p-1} + \frac{p^J - p^{-(M-1)}}{p-1}\right)s
+= \frac{p^J}{p-1}\, s.
+\]
+The remaining integer terms contribute $(0 - J + 1) = 1 - J$ if $J \le 0$ (from $r \in \{J,\dots,0\}$) and $-(J - 1) = 1 - J$ if $J \ge 1$ (from $r \in \{1,\dots,J-1\}$). Setting $j := J - 1$ (so $p^j s \le 1 < p^{j+1} s$) yields
+\[
+v_s(t) = -j + p^j \frac{p}{p-1}\, s.
+\]
+Finally, for fixed $u = \frac{p}{p-1}s$, the discrete first difference of $k \mapsto -k + p^k u$ is $(p-1)p^k u - 1 = p^{k+1} s - 1$, which is strictly increasing in $k$, non-positive for $k \le j - 1$, and strictly positive for $k \ge j$. Thus the global infimum over all $k \in \Z$ is attained precisely at $k = j$, proving \eqref{eq:vs-t-exact}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}(c) and (d)]
+\emph{Part (c).} By Proposition~\ref{prop:fontaine-val}, $\tau(t)(u) = \sup_{j \in \Z}(j - p^j u)$ for $u = \frac{p}{p-1}s > 0$. Setting $B_j(u) := j - p^j u$, we have
+\[
+B_j(pu) = j - p^{j+1} u = B_{j+1}(u) - 1,
+\]
+whence $\tau(t)(pu) = \tau(t)(u) - 1$ identically. The adjacent branches $B_j$ and $B_{j+1}$ meet continuously at the unique breakpoint $u_j := \frac{1}{(p-1)p^j}$ (since $B_j(u_j) = j - \frac{1}{p-1} = (j+1) - \frac{p}{p-1} = B_{j+1}(u_j)$). On each interval $(u_j, u_{j-1})$, the active branch is $B_j(u) = j - p^j u$ with constant slope $-p^j \in -\Z[1/p]_{>0}$, and at $u_j$ the slope increases by $p^{j+1} - p^j = (p-1)p^j > 0$. Because $u_j = p^{-j} u_0$ ($u_0 = \frac{1}{p-1}$), the breakpoints form a single $p^{\Z}$-orbit projecting to the unique cusp $[u_0] \in C_p$. On any compact annulus $[u_{M-1}, u_{-M}]$, the active index $j$ lies in $[-M, M]$, so the finite maximum $\max_{|j|\le M}(j - p^j u)$ coincides identically with $\tau(t)(u)$ (mirroring the Banach rings $B_I$ of \cite{FF}).
+
+\emph{Part (d).} Let $\theta = \log u \in \R/(\log p)\Z$ be the Haar coordinate on $C_p = \R_+^\times/p^{\Z}$, with fundamental domain $[\theta_0, \theta_0 + \log p]$ where $\theta_0 = \log u_0 = -\log(p-1)$ (corresponding to $u \in [u_0, pu_0] = [u_0, u_{-1}]$). On this fundamental domain the active branch is $j = 0$, so $\tau(t)(u) = -u$ and
+\[
+\psi_1(t)(\theta) = -e^\theta + \frac{\theta}{\log p} \qquad (\theta \in [\theta_0, \theta_0 + \log p]).
+\]
+At the identified endpoints,
+\[
+\psi_1(t)(\theta_0 + \log p) - \psi_1(t)(\theta_0) = -(pu_0 - u_0) + 1 = -(p-1)u_0 + 1 = 0,
+\]
+confirming continuity on $C_p$. On the open fundamental domain $(\theta_0, \theta_0 + \log p)$, $\psi_1'(t)(\theta) = -e^\theta + (\log p)^{-1}$ and $\psi_1''(t)(\theta) = -e^\theta$. Across the cusp $\theta_0 \equiv \theta_0 + \log p \pmod{\log p}$, the first derivative jumps by
+\[
+\Delta_{\theta_0} \psi_1'(t) := \psi_1'(t)(\theta_0^+) - \psi_1'(t)\bigl((\theta_0 + \log p)^-\bigr) = (-u_0) - (-pu_0) = (p-1)u_0 = +1,
+\]
+while the smooth second-derivative integral over $C_p \setminus \{[u_0]\}$ is
+\[
+\int_{\theta_0}^{\theta_0 + \log p} \psi_1''(t)(\theta)\,d\theta = -\int_{\theta_0}^{\theta_0 + \log p} e^\theta\,d\theta = -(pu_0 - u_0) = -1.
+\]
+Hence, for every smooth test function $\phi \in C^\infty(C_p)$, integration by parts on $[\theta_0, \theta_0 + \log p]$ yields
+\[
+\int_{C_p} \psi_1(t)\,\phi''\,d\theta = \phi(\theta_0) - \int_{\theta_0}^{\theta_0 + \log p} \phi(\theta)\,e^\theta\,d\theta,
+\]
+establishing the exact distributional Green's-function identity \eqref{eq:greens-cp} with $\mu_{\mathrm{exp}} = e^\theta\,d\theta$ ($\mu_{\mathrm{exp}}(C_p) = 1$).
+
+More generally, for any non-trivial principal unit $x \in (1 + \mathfrak{m}_F) \setminus \{1\}$, setting $c_x := \frac{p-1}{p}v_F(x - 1) > 0$, the exact same argument as Proposition~\ref{prop:fontaine-val} applied to $t_x := \log([x]) \in B^{\varphi = p}$ gives $\tau(t_x)(u) = \tau(t)(c_x u)$ with slopes in $-c_x\Z[1/p]_{>0}$ (landing in $\Osh_{\Ssite,p}$ precisely when $c_x \in \Z[1/p]_{>0}$, and in the corresponding $p$-divisible slope sheaf over $v_F(F^\times)$ in general) and cusp $[u_0/c_x] \in C_p$. For any effective product $f_r = \prod_{a=1}^r t_{x_a} \in B^{\varphi = p^r}$, additivity of $\tau$ gives $\tau(f_r)(u) = \sum_{a=1}^r \tau(t)(c_{x_a} u)$ and $\psi_r(f_r)(u) = \sum_{a=1}^r (\psi_1(t)(c_{x_a} u) - \log_p(c_{x_a}))$, whose second distributional derivative on $C_p$ is $\sum_{a=1}^r (\delta_{[u_0/c_{x_a}]} - \mu_{\mathrm{exp},a})$, with total cusp mass $+r$ canceling total smooth mass $-r$.
+\end{proof}
+
+\begin{remark}[Compatibility with the complex Tate curve $E_p \cong C_p \times \widetilde{X}_\infty$]\label{rem:tate}
+In \cite[\S 4.3, Theorem~5, p.~27]{CC5}, the periodic orbit $C_p = \R_+^\times/p^{\Z}$ with invariant Haar $1$-form $d\lambda/\lambda = d\theta$ of circumference $\log p$ appears as the arithmetic factor of the complex Tate curve $E_p \cong C_p \times \widetilde{X}_\infty$, whose modular parameter $\tau_p = i\frac{\log p}{2\pi}$ is the ratio of the circumferences of $C_p$ and $\widetilde{X}_\infty$. Theorem~\ref{thm:3}(c)--(d) shows that the $p$-perfected tropicalization of $B^{\varphi = p^r}$ lives intrinsically on this exact metric circle $C_p$, with divisor degree $r$ measured by the total distributional cusp jump of $\psi_r$ with respect to the canonical Haar differential $d\theta = d\lambda/\lambda$. As a numerical consistency check across $p \in \{2,3,5,7\}$, the Tate curve $j$-invariant $j(1/p) = E_4(1/p)^3/\Delta(1/p)$ matches its $S$-dual $j(-1/\tau_p)$ ($q' = e^{-4\pi^2/\log p}$) to relative error $< 6.1 \times 10^{-15}$.
+\end{remark}
+
+% ============================================================================
+\section{Standalone Lean~4.36.0 Certification and Verification Ledger}\label{sec:lean}
+% ============================================================================
+
+To establish Theorem~\ref{thm:4}, we formalized the complete algebraic, combinatorial, cocycle, and tropical core of this paper in the standalone zero-Mathlib Lean~4.36.0 file
+\begin{center}
+\small\texttt{ConnesConsaniTwistorTropical.lean} \qquad \textnormal{($915$ lines, $18$ theorems).}
+\end{center}
+Working without Mathlib eliminates all external dependency drift: every data type---$\FFonetwo$, the spherical algebra $\Osh(\Omega)$, exact Gaussian integers $\Z[i]$ and homogeneous $2$-spinors \texttt{Spinor2}, the Weyl operator $W_k$, $\chi_{-4}$, Gauss valuations on Laurent term lists, integer slope recurrences, and cleared-denominator Fontaine branches---is constructed from Lean's core inductive types alone.
+
+\subsection*{Kernel verification protocol}
+The file passes three independent checks with zero errors and zero warnings:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Strict compilation:} Running
+\begin{quote}\small\ttfamily
+lean -DwarningAsError=true -o /tmp/ConnesConsaniTwistorTropical.olean\\
+\hspace*{2em} ConnesConsaniTwistorTropical.lean
+\end{quote}
+exits with status~$0$, printing \texttt{\#print axioms} for all $18$ theorems. Every theorem depends exclusively on subsets of \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}, with zero \texttt{sorryAx}, zero custom axioms, and zero \texttt{Lean.ofReduceBool}.
+\item \emph{Independent kernel replay:} Running
+\begin{quote}\small\ttfamily
+LEAN\_PATH=/tmp leanchecker -{}-fresh ConnesConsaniTwistorTropical
+\end{quote}
+re-verifies all $18$ proof terms from scratch in a fresh kernel instance and exits with status~$0$.
+\item \emph{Deterministic numerical and algebraic cross-check:} The companion script and strict test suite
+\begin{quote}\small\ttfamily
+verify\_paper.py\\
+test\_verify\_paper.py
+\end{quote}
+(executed via \texttt{python3 -B -W error -m pytest -v}, with $5/5$ tests passing in under one minute including fresh \texttt{leanchecker} replay) independently verify exact $\Z[i]$ dynamics ($400$ $\tilde{\sigma}$-commutation checks for odd $n \le 99$; $2{,}704$ semigroup checks for odd $m,n \le 51$), all $45$ odd primes $p \le 199$ and Euler products up to $P = 10^5$, Adams pullback matrices on $\Osh(0)$--$\Osh(4)$, $400$ integer-slope obstruction witnesses, exact \texttt{Fraction} and float64 automorphy of $\tau(t)$ (max error $8.88 \times 10^{-16}$), $C_p$-descent for $r \in \{1,2,3\}$ (max error $5.33 \times 10^{-15}$), compact-annulus truncation exactness (error $0.0$), and distributional Green's-function jump balance ($+1.000000 - 1.000000$, numerical finite-difference residual $1.50 \times 10^{-7}$).
+\end{enumerate}
+
+\subsection*{Scope of formalization vs.\ analytic prose}
+For complete transparency regarding the boundary between machine-checked and prose arguments:
+\begin{itemize}
+\item Every discrete algebraic, combinatorial, $2$-spinor, cocycle (modulus $M = 4$, with explicit normalization $\lambda_1 = 1$), Weyl-trace, polar--equatorial splitting, Laurent tropical-scaling, $C_p$-invariance, convexity-implies-nonpositivity, integer-slope obstruction, and Fontaine branch/cusp-continuity identity is formally checked in Lean~4.36.0 (Table~\ref{tab:lean-ledger}).
+\item The generalization of Theorem~\ref{thm:2}(b) from modulus $M = 4$ (with $\lambda_1 = 1$) to arbitrary finite modulus $M \ge 1$ without normalization on $\lambda_1$, the free-monoid arithmetic untwisting $\eta(n) = (-1)^{\lfloor s(n)/2 \rfloor}$ (Theorem~\ref{thm:2}(c), additionally tested exhaustively over all odd $m,n \le 51$), the $p$-adic analytic derivation of $v_s(t)$ from the Witt expansion of $\xi_0$ and infinite product \eqref{eq:t-product} in $B = \bigcap_I B_I$ (Proposition~\ref{prop:fontaine-val}), and the distributional integration by parts on $C_p$ (Theorem~\ref{thm:3}(d)) are proved rigorously in Sections~\ref{sec:spin-bundles}--\ref{sec:tropical} above.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondence between results in this paper and the eighteen zero-Mathlib theorems in {\small\texttt{ConnesConsaniTwistorTropical.lean}} (Lean~4.36.0). Axioms: $\mathsf{P} = \{\texttt{propext},\,\texttt{Quot.sound}\}$; $\mathsf{PC} = \{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}$.}
+\label{tab:lean-ledger}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}r>{\ttfamily\fontsize{6.6}{8}\selectfont}lll@{}}
+\toprule
+\# & \textnormal{\textbf{Lean Theorem Name}} & \textbf{Paper Reference} & \textbf{Ax.} \\
+\midrule
+1 & thm01\_f12\_eps\_sq\_and\_odd\_pow\_fixes\_eps & Prop.~\ref{prop:f12-alg}(a): $\epsilon^2 = 1$, $\epsilon^{2k+1} = \epsilon$ & $\mathsf{P}$ \\
+2 & thm02\_f12\_even\_pow\_breaks\_eps & Prop.~\ref{prop:f12-alg}(a): $\epsilon^{2k} = 1 \neq \epsilon$ & $\mathsf{P}$ \\
+3 & thm03\_alpha\_involution\_and\_homomorphism & Prop.~\ref{prop:f12-alg}(b): $(\alpha^*)^2=\id$, hom.\ law & $\mathsf{PC}$ \\
+4 & thm04\_prop7\_3\_global\_rigidity\_cube & Prop.~\ref{prop:f12-alg}(c): $x^3=x \Leftrightarrow x \in \FFonetwo$ & $\mathsf{P}$ \\
+5 & thm05\_prop7\_3\_base\_fixed\_all\_odd & Prop.~\ref{prop:f12-alg}(c): $\FFonetwo$ fixed by $\Fr_{2k+1}$ & $\mathsf{P}$ \\
+\midrule
+6 & thm06\_sigma\_lift\_sq\_eq\_neg\_id & Prop.~\ref{prop:spinor-base}(a): $\tilde{\sigma}^2 = -\id$ & $\mathsf{PC}$ \\
+7 & thm07\_prop7\_5\_strict\_sigma\_commutation & Prop.~\ref{prop:spinor-base}(b): $\Ftilde_n\tilde{\sigma} = \tilde{\sigma}\Ftilde_n$ & $\mathsf{PC}$ \\
+8 & thm08\_even\_frobenius\_breaks\_sigma\_commutation & Prop.~\ref{prop:spinor-base}(c): even-$n$ $\sigma$-failure & $\mathsf{PC}$ \\
+9 & thm09\_prop7\_5\_spinor\_cocycle\_law & Prop.~\ref{prop:spinor-base}(d): $\Ftilde_m\Ftilde_n = c\,\Ftilde_{mn}$ & $\mathsf{PC}$ \\
+10 & thm10\_prop7\_5\_projective\_semigroup\_law & Prop.~\ref{prop:spinor-base}(d): $\Fr_m\Fr_n = \Fr_{mn}$ on $\PP^1$ & $\mathsf{PC}$ \\
+\midrule
+11 & thm11\_boson\_vs\_fermion\_spin\_bundle\_cocycle & Thm.~\ref{thm:2}(a): $\Osh(k)$ parity cocycle $c^k$ & $\mathsf{PC}$ \\
+12 & thm12\_universal\_mod4\_complex\_coboundary\_impossibility & Thm.~\ref{thm:2}(b): $M=4$ universal obstruction & $\mathsf{PC}$ \\
+13 & thm13\_weyl\_swap\_trace\_boson\_vs\_fermion & Thm.~\ref{thm:2}(d): $\Tr(W_{2j+1})=0$, $(-1)^j$ & $\mathsf{P}$ \\
+\midrule
+14 & thm14\_polar\_equatorial\_splitting\_and\_pole\_dynamics & Thm.~\ref{thm:1}: polar/equatorial split ($k=1$) & $\mathsf{PC}$ \\
+15 & thm15\_pole\_iterates\_dedekind\_euler\_factor & Thm.~\ref{thm:1}: $N_k^{\mathrm{poles}}(p)$ and $\zeta_{\Q(i)}$ factor & $\mathsf{P}$ \\
+\midrule
+16 & thm16\_tropical\_frobenius\_scaling\_and\_cp\_descent & Thm.~\ref{thm:3}(a): $\tau(\varphi f)(s)=\tau(f)(ps)$, $C_p$ & $\mathsf{PC}$ \\
+17 & thm17\_tropical\_convexity\_slope\_negativity\_and\_Z\_obstruction & Thm.~\ref{thm:3}(a)--(b): $r\ge 0$, $\Z$-obstruction & $\mathsf{P}$ \\
+18 & thm18\_fontaine\_period\_p\_perfected\_automorphy\_and\_cusp & Thm.~\ref{thm:3}(c)--(d): Fontaine branches/cusps & $\mathsf{PC}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+% ============================================================================
+\begin{thebibliography}{10}
+
+\bibitem{CC3}
+A.~Connes and C.~Consani,
+\emph{Schemes over $\mathbb{F}_1$ and zeta functions},
+Compos.\ Math.\ \textbf{146} (2010), no.~6, 1383--1415.
+
+\bibitem{CC1}
+A.~Connes and C.~Consani,
+\emph{Geometry of the arithmetic site},
+Adv.\ Math.\ \textbf{291} (2016), 274--329.
+
+\bibitem{CC2}
+A.~Connes and C.~Consani,
+\emph{Geometry of the scaling site},
+Selecta Math.\ (N.S.) \textbf{23} (2017), no.~3, 1803--1850.
+
+\bibitem{CC4}
+A.~Connes and C.~Consani,
+\emph{On the Jacobian of $\overline{\operatorname{Spec}\mathbb{Z}}$},
+arXiv:2602.15941v1 [math.NT], February 2026 (to appear in \emph{J.\ Noncommut.\ Geom.}).
+
+\bibitem{CC5}
+A.~Connes and C.~Consani,
+\emph{On the absolute geometry of $\operatorname{Spec}\mathbf{Z}$ and the Fargues--Fontaine curve},
+arXiv:2606.06604v1 [math.AG], June 2026.
+
+\bibitem{CC6}
+A.~Connes and C.~Consani,
+\emph{The absolute twistor line and the geometry of $\overline{\operatorname{Spec}\mathbb{Z}}$},
+arXiv:2609.00299v1 [math.AG], August 2026.
+
+\bibitem{FF}
+L.~Fargues and J.-M.~Fontaine,
+\emph{Courbes et fibr\'es vectoriels en th\'eorie de Hodge $p$-adique},
+with a preface by P.~Colmez, Ast\'erisque No.~406 (2018), xiii+382~pp.
+
+\bibitem{Lurie}
+J.~Lurie,
+\emph{The Fargues--Fontaine Curve},
+Lecture notes, Institute for Advanced Study.
+
+\bibitem{Scholze}
+P.~Scholze,
+\emph{Perfectoid spaces},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{116} (2012), 245--313.
+
+\bibitem{Simpson}
+C.~Simpson,
+\emph{The Hodge filtration on nonabelian cohomology},
+in \emph{Algebraic Geometry---Santa Cruz 1995}, Proc.\ Sympos.\ Pure Math., vol.~62, Amer.\ Math.\ Soc., Providence, RI, 1997, pp.~217--281.
+
+\end{thebibliography}
+
+\end{document}
